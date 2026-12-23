@@ -1514,6 +1514,260 @@
   }
 }
 
+/* Full-bleed White Service Card Deck Showcase below Hero */
+.foundra-landing section.deck-showcase {
+  position: relative;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 112px 0 72px;
+  background: #ffffff;
+  color: #12131a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.foundra-landing .deck-bg-marquee {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  padding-bottom: 52px;
+}
+
+.foundra-landing .deck-bg-row {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.foundra-landing .deck-bg-track {
+  display: flex;
+  width: max-content;
+  font-size: clamp(3.6rem, 8.6vw, 7.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: rgba(18, 22, 34, 0.085);
+  animation: fl-scroll 38s linear infinite;
+}
+
+.foundra-landing .deck-bg-row.is-reverse .deck-bg-track {
+  animation-direction: reverse;
+  animation-duration: 44s;
+}
+
+.foundra-landing .deck-stage {
+  position: relative;
+  z-index: 2;
+  width: min(510px, 88vw);
+  height: 310px;
+  margin: 12px auto 52px;
+  touch-action: pan-y;
+}
+
+.foundra-landing .deck-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 22px;
+  padding: 32px 34px 26px;
+  background: #060c14;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition:
+    transform 0.55s var(--fl-ease),
+    opacity 0.45s var(--fl-ease),
+    box-shadow 0.55s var(--fl-ease),
+    background-color 0.45s var(--fl-ease);
+  will-change: transform, opacity;
+}
+
+.foundra-landing .deck-card.pos-0 {
+  z-index: 4;
+  opacity: 1;
+  background: #060c14;
+  transform: translate(0, 0) rotate(-1.8deg) scale(1);
+  box-shadow:
+    0 34px 70px -18px rgba(5, 11, 24, 0.38),
+    0 14px 32px -10px rgba(5, 11, 24, 0.24);
+}
+
+.foundra-landing .deck-card.pos-1 {
+  z-index: 3;
+  opacity: 0.94;
+  background: #1a2230;
+  cursor: pointer;
+  transform: translate(14px, 18px) rotate(1.6deg) scale(0.985);
+  box-shadow: 0 22px 46px -16px rgba(5, 11, 24, 0.24);
+}
+
+.foundra-landing .deck-card.pos-2 {
+  z-index: 2;
+  opacity: 0.72;
+  background: #232c3d;
+  cursor: pointer;
+  transform: translate(-12px, 24px) rotate(-3.4deg) scale(0.96);
+  box-shadow: 0 18px 36px -16px rgba(5, 11, 24, 0.16);
+}
+
+.foundra-landing .deck-card.pos-3 {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-24px, 32px) rotate(-5deg) scale(0.93);
+}
+
+.foundra-landing .deck-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.foundra-landing .deck-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.foundra-landing .deck-card-price {
+  color: #ff8b3d;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.foundra-landing .deck-card-body {
+  margin: auto 0;
+  padding-top: 14px;
+}
+
+.foundra-landing .deck-card-body h3 {
+  color: #ffffff;
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.foundra-landing .deck-card-body p {
+  color: #a6b0c3;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 40ch;
+}
+
+.foundra-landing .deck-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.foundra-landing .deck-card-timing {
+  color: #8c97ab;
+  font-size: 13.5px;
+}
+
+.foundra-landing .deck-card-cta {
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: transform 0.25s var(--fl-ease), opacity 0.25s;
+}
+
+.foundra-landing .deck-card-cta:hover {
+  transform: translateX(3px);
+  opacity: 0.9;
+}
+
+.foundra-landing .deck-controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.foundra-landing .deck-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e6ee;
+  color: #12131a;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.25s var(--fl-ease), box-shadow 0.25s;
+}
+
+.foundra-landing .deck-arrow:hover {
+  border-color: #12131a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(5, 11, 24, 0.08);
+}
+
+.foundra-landing .deck-arrow:focus-visible {
+  outline: 3px solid #7b5cff;
+  outline-offset: 2px;
+}
+
+.foundra-landing .deck-counter {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5563;
+  font-variant-numeric: tabular-nums;
+  min-width: 54px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .foundra-landing section.deck-showcase {
+    padding: 80px 0 56px;
+  }
+  .foundra-landing .deck-stage {
+    height: 330px;
+    margin-bottom: 44px;
+  }
+  .foundra-landing .deck-card {
+    padding: 24px 22px 22px;
+  }
+  .foundra-landing .deck-card-price {
+    font-size: 16px;
+  }
+  .foundra-landing .deck-bg-track {
+    font-size: clamp(2.8rem, 11vw, 4.4rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .foundra-landing *,
   .foundra-landing *::before,
