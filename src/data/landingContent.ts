@@ -115,6 +115,70 @@ export const STACKING_SERVICE_CARDS: Array<{
   },
 ];
 
+export interface DeckCardItem {
+  id: Exclude<LandingViewId, 'index' | 'services'>;
+  indexLabel: string;
+  tag: string;
+  price: string;
+  title: string;
+  description: string;
+  timing: string;
+  cta: string;
+}
+
+export const DECK_CARDS: DeckCardItem[] = [
+  {
+    id: 'formation',
+    indexLabel: '01',
+    tag: '01 · FORMATION',
+    price: 'From $348',
+    title: 'Register LLC / C-Corp',
+    description:
+      'Five guided steps across our supported states, with live state filing fee calculation and vault delivery.',
+    timing: '1–3 business days',
+    cta: 'Explore formation',
+  },
+  {
+    id: 'ein',
+    indexLabel: '02',
+    tag: '02 · TAX ID',
+    price: '$99',
+    title: 'Apply for EIN',
+    description:
+      'IRS Form SS-4 preparation, filing coordination, and your official CP 575 confirmation letter in your vault.',
+    timing: '~4 days to 4 weeks',
+    cta: 'Explore EIN',
+  },
+  {
+    id: 'itin',
+    indexLabel: '03',
+    tag: '03 · PERSONAL ID',
+    price: '$249',
+    title: 'Apply for ITIN',
+    description:
+      'Form W-7 preparation by certified acceptance partners for international founders who need a US tax ID.',
+    timing: '7 to 11 weeks',
+    cta: 'Explore ITIN',
+  },
+  {
+    id: 'bank-account',
+    indexLabel: '04',
+    tag: '04 · BANKING',
+    price: 'From $129',
+    title: 'US Business Banking',
+    description:
+      'Choose between US virtual banks and US physical banks, with live pricing set by our operations desk.',
+    timing: '1–5 business days',
+    cta: 'Explore banking',
+  },
+];
+
+export const DECK_MARQUEE_ROWS: Array<{ text: string; reverse?: boolean }> = [
+  { text: 'Register LLC & C-Corp • Register LLC & C-Corp • Register LLC & C-Corp • ' },
+  { text: 'Apply for ITIN • Apply for EIN • Apply for ITIN • Apply for EIN • ', reverse: true },
+  { text: 'US Business Banking • Compliance • US Business Banking • Compliance • ' },
+];
+
 export const SEQUENTIAL_STEPS: TimelineStep[] = [
   {
     id: 's1',
