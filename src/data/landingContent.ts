@@ -116,7 +116,9 @@ export const STACKING_SERVICE_CARDS: Array<{
 ];
 
 export interface DeckCardItem {
-  id: Exclude<LandingViewId, 'index' | 'services'>;
+  id: string;
+  targetView: LandingViewId;
+  anchor?: string;
   indexLabel: string;
   tag: string;
   price: string;
@@ -128,55 +130,61 @@ export interface DeckCardItem {
 
 export const DECK_CARDS: DeckCardItem[] = [
   {
-    id: 'formation',
+    id: 'remote-setup',
+    targetView: 'index',
+    anchor: 'path',
     indexLabel: '01',
-    tag: '01 · FORMATION',
-    price: 'From $348',
-    title: 'Register LLC / C-Corp',
+    tag: '01 · Remote Setup',
+    price: 'Global',
+    title: 'No US visit required',
     description:
-      'Five guided steps across our supported states, with live state filing fee calculation and vault delivery.',
-    timing: '1–3 business days',
-    cta: 'Explore formation',
+      'Form your entity, receive official state approval, and coordinate federal tax IDs entirely from abroad without an SSN.',
+    timing: 'Built for non-residents',
+    cta: 'See how it works',
   },
   {
-    id: 'ein',
+    id: 'state-guidance',
+    targetView: 'formation',
     indexLabel: '02',
-    tag: '02 · TAX ID',
-    price: '$99',
-    title: 'Apply for EIN',
+    tag: '02 · State Guidance',
+    price: 'DE · WY · NM',
+    title: 'Pick the right state',
     description:
-      'IRS Form SS-4 preparation, filing coordination, and your official CP 575 confirmation letter in your vault.',
-    timing: '~4 days to 4 weeks',
-    cta: 'Explore EIN',
+      'Wyoming and New Mexico keep yearly costs low; Delaware is standard for startups raising venture capital.',
+    timing: 'LLC & C-Corp ready',
+    cta: 'Compare structures',
   },
   {
-    id: 'itin',
+    id: 'compliance',
+    targetView: 'annual-compliance',
     indexLabel: '03',
-    tag: '03 · PERSONAL ID',
-    price: '$249',
-    title: 'Apply for ITIN',
+    tag: '03 · Compliance',
+    price: 'Ongoing',
+    title: 'Stay in good standing',
     description:
-      'Form W-7 preparation by certified acceptance partners for international founders who need a US tax ID.',
-    timing: '7 to 11 weeks',
-    cta: 'Explore ITIN',
+      'Keep track of registered agent renewals, annual reports, franchise tax dates, and IRS Form 5472 obligations.',
+    timing: 'BOI exempt for US entities',
+    cta: 'View compliance',
   },
   {
-    id: 'bank-account',
+    id: 'document-vault',
+    targetView: 'index',
+    anchor: 'tools',
     indexLabel: '04',
-    tag: '04 · BANKING',
-    price: 'From $129',
-    title: 'US Business Banking',
+    tag: '04 · Document Vault',
+    price: 'Organized',
+    title: 'Every filing, one vault',
     description:
-      'Choose between US virtual banks and US physical banks, with live pricing set by our operations desk.',
-    timing: '1–5 business days',
-    cta: 'Explore banking',
+      'Store your approved Articles, IRS CP 575 letter, operating agreement, and bank-ready documents in one workspace.',
+    timing: 'Always accessible',
+    cta: 'After-launch tools',
   },
 ];
 
 export const DECK_MARQUEE_ROWS: Array<{ text: string; reverse?: boolean }> = [
-  { text: 'Register LLC & C-Corp • Register LLC & C-Corp • Register LLC & C-Corp • ' },
-  { text: 'Apply for ITIN • Apply for EIN • Apply for ITIN • Apply for EIN • ', reverse: true },
-  { text: 'US Business Banking • Compliance • US Business Banking • Compliance • ' },
+  { text: 'Remote Setup • No US Visit Required • Remote Setup • No US Visit Required • ' },
+  { text: 'Delaware • Wyoming • New Mexico • LLC & C-Corp • Delaware • Wyoming • ', reverse: true },
+  { text: 'Compliance • Annual Reports • Document Vault • Compliance • Document Vault • ' },
 ];
 
 export const SEQUENTIAL_STEPS: TimelineStep[] = [
