@@ -2,7 +2,7 @@ import React, { useCallback, useRef, useState } from 'react';
 import { DECK_CARDS, DECK_MARQUEE_ROWS, LandingViewId } from '../data/landingContent';
 
 interface ServiceCardDeckProps {
-  onNavigate: (view: LandingViewId) => void;
+  onNavigate: (view: LandingViewId, anchor?: string) => void;
 }
 
 export const ServiceCardDeck: React.FC<ServiceCardDeckProps> = ({ onNavigate }) => {
@@ -110,13 +110,13 @@ export const ServiceCardDeck: React.FC<ServiceCardDeckProps> = ({ onNavigate }) 
               <div className="deck-card-footer">
                 <span className="deck-card-timing">{card.timing}</span>
                 <a
-                  href={`#p-${card.id}`}
+                  href={card.anchor ? `#${card.anchor}` : `#p-${card.targetView}`}
                   tabIndex={isFront ? 0 : -1}
                   className="deck-card-cta"
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    onNavigate(card.id);
+                    onNavigate(card.targetView, card.anchor);
                   }}
                 >
                   {card.cta} →
