@@ -7,6 +7,8 @@ import {
   HOME_FAQS,
   HOME_TOOLS,
   LandingViewId,
+  MEGA_MENU_BUSINESS,
+  MEGA_MENU_IT,
   MENU_SECTIONS,
   PARALLEL_STEPS,
   SEQUENTIAL_STEPS,
@@ -42,14 +44,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
+  const megaRef = useRef<HTMLDivElement | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
   const [activeView, setActiveView] = useState<LandingViewId>(() => parseHash().view);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
   const [menuSubKey, setMenuSubKey] = useState<'Services' | 'Company' | null>(null);
   const [openSteps, setOpenSteps] = useState<Record<string, boolean>>({});
   const [localTime, setLocalTime] = useState<string>(() => formatLocalTime());
   const [onLightBar, setOnLightBar] = useState(false);
+
+  const anyOverlayOpen = menuOpen || megaOpen;
+  const isServicesWide = menuOpen && menuSubKey === 'Services';
+  const totalMegaServices = MEGA_MENU_BUSINESS.length + MEGA_MENU_IT.length;
 
   // Switch transparent frosted bar text color when hovering over white/pastel bands
   useEffect(() => {
@@ -76,16 +84,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
     };
   }, [activeView]);
 
-  // Sync inert attribute on drawer menu when closed
+  // Sync inert attribute on drawer & standalone mega menu when closed
   useEffect(() => {
     const el = menuRef.current;
-    if (!el) return;
-    if (menuOpen) {
-      el.removeAttribute('inert');
-    } else {
-      el.setAttribute('inert', '');
+    if (el) {
+      if (menuOpen) {
+        el.removeAttribute('inert');
+      } else {
+        el.setAttribute('inert', '');
+      }
     }
-  }, [menuOpen]);
+    const megaEl = megaRef.current;
+    if (megaEl) {
+      if (megaOpen) {
+        megaEl.removeAttribute('inert');
+      } else {
+        megaEl.setAttribute('inert', '');
+      }
+    }
+  }, [menuOpen, megaOpen]);
 
   // Live local clock in top bar
   useEffect(() => {
@@ -95,11 +112,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
     return () => window.clearInterval(id);
   }, []);
 
-  // Close menu on Escape
+  // Close menus on Escape
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
+        setMegaOpen(false);
         setMenuSubKey(null);
       }
     };
@@ -113,6 +131,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
       const { view, anchor } = parseHash();
       setActiveView(view);
       setMenuOpen(false);
+      setMegaOpen(false);
       setMenuSubKey(null);
       window.setTimeout(() => {
         if (view === 'index' && anchor) {
@@ -138,6 +157,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
 
   const navigateTo = useCallback((view: LandingViewId, anchor?: string) => {
     setMenuOpen(false);
+    setMegaOpen(false);
     setMenuSubKey(null);
     const nextHash = view === 'index' ? (anchor ? `#${anchor}` : '#top') : `#p-${view}`;
     if (window.location.hash !== nextHash) {
@@ -146,7 +166,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
     setActiveView(view);
 
     window.setTimeout(() => {
-      if (view === 'index' && anchor && anchor !== 'top') {
+      if (anchor && anchor !== 'top') {
         const el = document.getElementById(anchor);
         if (el) {
           if (lenisRef.current) {
@@ -169,6 +189,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
 
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
+    setMegaOpen(false);
     setMenuSubKey(null);
   }, []);
 
@@ -871,8 +892,78 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
     );
   };
 
+  const renderServicesMegaContent = (showBack: boolean) => (
+    <div className="mega-inner">
+      {showBack && (
+        <button
+          type="button"
+          className="mega-back"
+          onClick={() => setMenuSubKey(null)}
+        >
+          ← Back
+        </button>
+      )}
+      <div className="mega-grid">
+        <div className="mega-col">
+          <div className="mega-heading">Business</div>
+          <ul className="mega-list">
+            {MEGA_MENU_BUSINESS.map((item) => (
+              <li key={item.label}>
+                <a
+                  className="mega-link"
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo(item.view, item.anchor);
+                  }}
+                >
+                  <span className="mega-label">{item.label}</span>
+                  <span className="mega-price">{item.price}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mega-col">
+          <div className="mega-heading">IT Services</div>
+          <ul className="mega-list">
+            {MEGA_MENU_IT.map((item) => (
+              <li key={item.label}>
+                <a
+                  className="mega-link"
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo(item.view, item.anchor);
+                  }}
+                >
+                  <span className="mega-label">{item.label}</span>
+                  <span className="mega-price">{item.price}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="mega-footer">
+        <span className="mega-count">{totalMegaServices} services across Business &amp; IT</span>
+        <a
+          className="mega-all"
+          href="#p-services"
+          onClick={(e) => {
+            e.preventDefault();
+            navigateTo('services');
+          }}
+        >
+          View all services →
+        </a>
+      </div>
+      <p className="mega-tagline">US company formation, banking &amp; IT engineering.</p>
+    </div>
+  );
+
   return (
-    <div ref={rootRef} className={`foundra-landing${menuOpen ? ' menu-open' : ''}`}>
+    <div ref={rootRef} className={`foundra-landing${anyOverlayOpen ? ' menu-open' : ''}${megaOpen ? ' mega-open' : ''}`}>
       {/* Floating glass top bar */}
       <div className={`bar${onLightBar ? ' on-light' : ''}`}>
         <a
@@ -890,15 +981,50 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
         </span>
         <button
           type="button"
+          className={`services-trigger${megaOpen ? ' is-open' : ''}`}
+          aria-expanded={megaOpen}
+          aria-controls="foundra-services-mega"
+          onClick={() => {
+            setMenuOpen(false);
+            setMenuSubKey(null);
+            setMegaOpen((prev) => !prev);
+          }}
+        >
+          <span>Services ({totalMegaServices})</span>
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+            className="services-chevron"
+          >
+            <path
+              d="M2.5 4.5L6 8L9.5 4.5"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
           className="signin-link"
-          onClick={() => onOpenAuth('login')}
+          onClick={() => {
+            closeMenu();
+            onOpenAuth('login');
+          }}
         >
           Sign in
         </button>
         <button
           type="button"
           className="btn"
-          onClick={() => onOpenAuth('signup')}
+          onClick={() => {
+            closeMenu();
+            onOpenAuth('signup');
+          }}
         >
           Get started
         </button>
@@ -908,6 +1034,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
           aria-expanded={menuOpen}
           aria-controls="foundra-landing-menu"
           onClick={() => {
+            setMegaOpen(false);
             if (menuOpen) {
               closeMenu();
             } else {
@@ -922,10 +1049,22 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
       {/* Menu backdrop */}
       <div className="shade" onClick={closeMenu} />
 
+      {/* Standalone two-column lavender Services mega menu */}
+      <div
+        ref={megaRef}
+        id="foundra-services-mega"
+        className={`mega-menu${megaOpen ? ' is-open' : ''}`}
+        role="dialog"
+        aria-label="Services menu"
+        data-lenis-prevent
+      >
+        {renderServicesMegaContent(false)}
+      </div>
+
       {/* Sliding drawer menu */}
       <div
         ref={menuRef}
-        className={`menu${menuSubKey ? ' deep' : ''}`}
+        className={`menu${menuOpen ? ' is-open' : ''}${menuSubKey ? ' deep' : ''}${isServicesWide ? ' deep-wide' : ''}`}
         id="foundra-landing-menu"
         data-lenis-prevent
       >
@@ -969,32 +1108,38 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
               Get started
             </button>
           </div>
-          <div className="view sub">
-            <button
-              type="button"
-              className="back"
-              onClick={() => setMenuSubKey(null)}
-            >
-              ← Back
-            </button>
-            <div className="list">
-              {menuSubKey &&
-                MENU_SECTIONS[menuSubKey].map((item) => (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigateTo(item.view || 'index', item.anchor);
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                ))}
-            </div>
+          <div className={`view sub${menuSubKey === 'Services' ? ' is-services' : ''}`}>
+            {menuSubKey === 'Services' ? (
+              renderServicesMegaContent(true)
+            ) : (
+              <>
+                <button
+                  type="button"
+                  className="back"
+                  onClick={() => setMenuSubKey(null)}
+                >
+                  ← Back
+                </button>
+                <div className="list">
+                  {menuSubKey &&
+                    MENU_SECTIONS[menuSubKey].map((item) => (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateTo(item.view || 'index', item.anchor);
+                        }}
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
-        <p>US company formation and banking, from anywhere.</p>
+        {!isServicesWide && <p>US company formation and banking, from anywhere.</p>}
       </div>
 
       {/* Main Landing Page */}
@@ -1269,7 +1414,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
         <div className="page">
           <section className="svc-all hover-list">
             <h1>Services</h1>
-            <p className="lead">Everything to form and run your US company.</p>
+            <p className="lead">Everything to form, bank, and engineer your US company.</p>
             {ALL_SERVICE_LINKS.map((svc) => (
               <a
                 key={svc.id}
@@ -1284,6 +1429,29 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
                 <small>{svc.price}</small>
               </a>
             ))}
+          </section>
+          <section id="it-services" className="svc-it">
+            <h2>IT Services</h2>
+            <p className="lead">
+              Dedicated product, AI, and infrastructure engineering alongside your US company.
+            </p>
+            <ul className="tools">
+              {MEGA_MENU_IT.map((svc) => (
+                <li key={svc.label}>
+                  <div>
+                    <b>{svc.label}</b>
+                    <span>{svc.description}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => onOpenAuth('signup')}
+                  >
+                    Inquire
+                  </button>
+                </li>
+              ))}
+            </ul>
           </section>
           <footer>
             <h2>Ready when you are.</h2>
