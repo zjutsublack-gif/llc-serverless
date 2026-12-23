@@ -176,26 +176,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
     setOpenSteps((prev) => ({ ...prev, [id]: !prev[id] }));
   }, []);
 
-  // 3D hero tilt (flattens on scroll, follows mouse)
+  // Mouse-driven 3D hero tilt (composes seamlessly with scroll-driven --tilt)
   useEffect(() => {
     if (activeView !== 'index') return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
-    const onScroll = () => {
-      sceneRef.current?.style.setProperty('--tilt', `${Math.max(0, 22 - window.scrollY / 20)}deg`);
-    };
     const onPointerMove = (e: PointerEvent) => {
       if (!sceneRef.current) return;
       sceneRef.current.style.setProperty('--mx', `${(e.clientX / window.innerWidth - 0.5) * 10}deg`);
       sceneRef.current.style.setProperty('--my', `${(0.5 - e.clientY / window.innerHeight) * 6}deg`);
     };
 
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     return () => {
-      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onPointerMove);
     };
   }, [activeView]);
@@ -237,13 +231,396 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
 
     const lenis = new Lenis({ lerp: 0.08, anchors: false });
     lenisRef.current = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
+    lenis.on('scroll', () => {
+      ScrollTrigger.update();
+    });
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
       if (activeView === 'index') {
+        // --- HERO 3D SCROLL CHOREOGRAPHY ---
+        const hero = root.querySelector<HTMLElement>('header.hero');
+        const scene = sceneRef.current;
+        if (hero && scene) {
+          // 1) Sweep the 3D dashboard stage upright, forward, then gently away
+          const heroTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: hero,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.65,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          heroTl
+            .fromTo(
+              scene,
+              { '--tilt': '22deg', '--hero-scale': 0.95, '--hero-y': '0px' } as gsap.TweenVars,
+              {
+                '--tilt': '0deg',
+                '--hero-scale': 1.04,
+                '--hero-y': '-24px',
+                ease: 'power2.out',
+                duration: 0.52,
+              } as gsap.TweenVars
+            )
+            .to(scene, {
+              '--tilt': '-10deg',
+              '--hero-scale': 0.93,
+              '--hero-y': '42px',
+              ease: 'power2.in',
+              duration: 0.48,
+            } as gsap.TweenVars);
+
+          // 2) Ambient atmospheric glows drift smoothly in depth
+          const orbA = hero.querySelector('.orb.a');
+          const orbB = hero.querySelector('.orb.b');
+          const orbC = hero.querySelector('.orb.c');
+          if (orbA) {
+            gsap.fromTo(
+              orbA,
+              { y: 0, scale: 1 },
+              {
+                y: -110,
+                scale: 1.12,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: hero,
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 0.9,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          }
+          if (orbB) {
+            gsap.fromTo(
+              orbB,
+              { y: 0, scale: 1 },
+              {
+                y: 95,
+                scale: 0.92,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: hero,
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 0.9,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          }
+          if (orbC) {
+            gsap.fromTo(
+              orbC,
+              { y: 0 },
+              {
+                y: -140,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: hero,
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 0.9,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          }
+
+          // 3) Headline, subtitle & CTA gently drift upward on scroll
+          //    Explicit fromTo starting at opacity: 1 ensures returning to top ALWAYS restores visibility.
+          const heroCopy = hero.querySelector<HTMLElement>('.hero-copy');
+          if (heroCopy) {
+            gsap.fromTo(
+              heroCopy,
+              { y: 0, scale: 1, opacity: 1 },
+              {
+                y: -64,
+                scale: 0.94,
+                opacity: 0.14,
+                ease: 'power1.in',
+                scrollTrigger: {
+                  trigger: hero,
+                  start: 'top top',
+                  end: '52% top',
+                  scrub: 0.5,
+                  invalidateOnRefresh: true,
+                  onLeaveBack: () => {
+                    gsap.set(heroCopy, { y: 0, scale: 1, opacity: 1 });
+                  },
+                },
+              }
+            );
+          }
+
+          // 4) Floating price chips lift and drift outward in real 3D Z-space
+          const chipOne = hero.querySelector('.chip.one');
+          const chipTwo = hero.querySelector('.chip.two');
+          const chipThree = hero.querySelector('.chip.three');
+          if (chipOne) {
+            gsap.fromTo(
+              chipOne,
+              { x: 0, y: 0, z: 90 },
+              {
+                x: -44,
+                y: -56,
+                z: 145,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: hero,
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 0.65,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          }
+          if (chipTwo) {
+            gsap.fromTo(
+              chipTwo,
+              { x: 0, y: 0, z: 140 },
+              {
+                x: 48,
+                y: -78,
+                z: 190,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: hero,
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 0.65,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          }
+          if (chipThree) {
+            gsap.fromTo(
+              chipThree,
+              { x: 0, y: 0, z: 110 },
+              {
+                x: 28,
+                y: 40,
+                z: 155,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: hero,
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 0.65,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          }
+        }
+
+        // --- SECOND SECTION (PINNED SCROLL-SWIPE CARD DECK) ---
+        const deckTrack = root.querySelector<HTMLElement>('.deck-scroll-track');
+        const deckSection = root.querySelector<HTMLElement>('section.deck-showcase');
+        const deckStage = root.querySelector<HTMLElement>('.deck-stage');
+        const deckCards = gsap.utils.toArray<HTMLElement>('[data-deck-card]', root);
+        const progressFill = root.querySelector<HTMLElement>('.deck-progress-fill');
+
+        if (deckTrack && deckSection && deckStage && deckCards.length > 0) {
+          // 1) White band top corners smoothly flatten as it rises over the dark hero
+          gsap.fromTo(
+            deckSection,
+            { '--deck-radius': '44px' } as gsap.TweenVars,
+            {
+              '--deck-radius': '0px',
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: deckTrack,
+                start: 'top bottom',
+                end: 'top 10%',
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+              },
+            } as gsap.TweenVars
+          );
+
+          // 2) Stage pitches upright as the section slides into place, then holds crisp while swiping
+          gsap.fromTo(
+            deckStage,
+            {
+              '--deck-rx': '20deg',
+              '--deck-ry': '-6deg',
+              '--deck-y': '72px',
+              '--deck-scale': 0.88,
+            } as gsap.TweenVars,
+            {
+              '--deck-rx': '0deg',
+              '--deck-ry': '0deg',
+              '--deck-y': '0px',
+              '--deck-scale': 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: deckTrack,
+                start: 'top 95%',
+                end: 'top 8%',
+                scrub: 0.6,
+                invalidateOnRefresh: true,
+              },
+            } as gsap.TweenVars
+          );
+
+          // 3) Background faint marquee rows glide in opposite directions across the full pinned swipe
+          const parallaxRows = gsap.utils.toArray<HTMLElement>('.deck-bg-parallax', deckSection);
+          parallaxRows.forEach((row, idx) => {
+            const fromX = idx === 1 ? -16 : 16;
+            const toX = idx === 1 ? 16 : -16;
+            gsap.fromTo(
+              row,
+              { xPercent: fromX },
+              {
+                xPercent: toX,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: deckTrack,
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 0.5,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          });
+
+          // 4) Continuous card-swipe stack interpolation with dwell pauses for each card
+          const count = deckCards.length;
+          // Depth slot keyframes: [xPx, yPx, zPx, rotZDeg, scale, opacity]
+          const SLOTS: Array<[number, number, number, number, number, number]> = [
+            [0, 0, 30, -1.6, 1, 1],
+            [22, 18, -26, 2.8, 0.96, 0.95],
+            [-18, 34, -74, -3.8, 0.92, 0.78],
+            [10, 48, -120, 4.4, 0.87, 0.42],
+          ];
+          const SLOT_BG = [
+            [6, 12, 20], // #060c14
+            [21, 29, 43], // #151d2b
+            [30, 40, 56], // #1e2838
+            [40, 50, 68], // #283244
+          ];
+
+          const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+          const easeInOut = (t: number) =>
+            t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+          // Piecewise progress -> active card index with gentle reading dwells at 0, 1, 2, 3
+          const mapProgressToDeckIndex = (p: number): number => {
+            const clamped = Math.max(0, Math.min(1, p));
+            // 3 transitions: [0.05..0.29], [0.38..0.62], [0.71..0.95]
+            const segments: Array<[number, number]> = [
+              [0.05, 0.29],
+              [0.38, 0.62],
+              [0.71, 0.95],
+            ];
+            let acc = 0;
+            for (let s = 0; s < segments.length; s++) {
+              const [a, b] = segments[s];
+              if (clamped <= a) return acc;
+              if (clamped < b) {
+                return acc + easeInOut((clamped - a) / (b - a));
+              }
+              acc += 1;
+            }
+            return count - 1;
+          };
+
+          let lastReportedIndex = -1;
+
+          const applyDeckProgress = (rawProgress: number) => {
+            const t = mapProgressToDeckIndex(rawProgress);
+            const active = Math.max(0, Math.min(count - 1, Math.round(t)));
+
+            if (progressFill) {
+              progressFill.style.transform = `scaleX(${Math.max(0.06, Math.min(1, (t + 1) / count))})`;
+            }
+
+            if (active !== lastReportedIndex) {
+              lastReportedIndex = active;
+              deckTrack.dispatchEvent(
+                new CustomEvent<number>('deckindex', { detail: active })
+              );
+            }
+
+            deckCards.forEach((card, idx) => {
+              const rel = idx - t;
+
+              if (rel < 0) {
+                // Card swiping off the front stack to the left with a 3D arc
+                const exit = Math.min(1, -rel);
+                const easedExit = Math.pow(exit, 1.12);
+                const dir = idx % 2 === 0 ? -1 : 1;
+                const xPct = dir * easedExit * 124;
+                const yPx = -easedExit * 34 + easedExit * easedExit * 72;
+                const zPx = 30 + easedExit * 95;
+                const rotZ = -1.6 + dir * easedExit * 18;
+                const rotY = dir * easedExit * -22;
+                const scale = lerp(1, 0.92, easedExit);
+                const opacity = exit < 0.18 ? 1 : Math.max(0, 1 - (exit - 0.18) / 0.62);
+
+                card.style.zIndex = String(20 - idx);
+                card.style.opacity = opacity.toFixed(3);
+                card.style.pointerEvents = exit < 0.25 ? 'auto' : 'none';
+                card.style.backgroundColor = 'rgb(6, 12, 20)';
+                card.style.transform = `translate3d(${xPct.toFixed(2)}%, ${yPx.toFixed(1)}px, ${zPx.toFixed(1)}px) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+              } else {
+                // Card resting or advancing smoothly through the 3D stack
+                const depth = Math.min(SLOTS.length - 1, rel);
+                const lo = Math.floor(depth);
+                const hi = Math.min(SLOTS.length - 1, lo + 1);
+                const f = depth - lo;
+
+                const s0 = SLOTS[lo];
+                const s1 = SLOTS[hi];
+                const c0 = SLOT_BG[lo];
+                const c1 = SLOT_BG[hi];
+
+                const xPx = lerp(s0[0], s1[0], f);
+                const yPx = lerp(s0[1], s1[1], f);
+                const zPx = lerp(s0[2], s1[2], f);
+                const rotZ = lerp(s0[3], s1[3], f);
+                const scale = lerp(s0[4], s1[4], f);
+                const opacity = lerp(s0[5], s1[5], f);
+
+                const r = Math.round(lerp(c0[0], c1[0], f));
+                const g = Math.round(lerp(c0[1], c1[1], f));
+                const b = Math.round(lerp(c0[2], c1[2], f));
+
+                card.style.zIndex = String(10 - Math.round(depth));
+                card.style.opacity = opacity.toFixed(3);
+                card.style.pointerEvents = rel < 2.2 ? 'auto' : 'none';
+                card.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+                card.style.transform = `translate3d(${xPx.toFixed(1)}px, ${yPx.toFixed(1)}px, ${zPx.toFixed(1)}px) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+              }
+            });
+          };
+
+          // Paint initial deck state immediately so frame 0 matches scroll top
+          applyDeckProgress(0);
+
+          ScrollTrigger.create({
+            trigger: deckTrack,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.35,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              applyDeckProgress(self.progress);
+            },
+          });
+        }
+
+        // Remaining sections glide in cleanly
         gsap.utils
           .toArray<HTMLElement>(
             'section h2, .lead, .bank, .step, .tools li, details',
@@ -627,15 +1004,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
             <div className="orb a" />
             <div className="orb b" />
             <div className="orb c" />
-            <h1>Your US company, built from anywhere.</h1>
-            <p>Form, register and bank your US company from one place.</p>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => onOpenAuth('signup')}
-            >
-              Start your company
-            </button>
+            <div className="hero-copy">
+              <h1>Your US company, built from anywhere.</h1>
+              <p>Form, register and bank your US company from one place.</p>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => onOpenAuth('signup')}
+              >
+                Start your company
+              </button>
+            </div>
             <div className="stage">
               <div className="scene" ref={sceneRef}>
                 <div className="panel">
@@ -671,7 +1050,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
             </div>
           </header>
 
-          <ServiceCardDeck onNavigate={(view, anchor) => navigateTo(view, anchor)} />
+          <ServiceCardDeck
+            onNavigate={(view, anchor) => navigateTo(view, anchor)}
+            onScrollTo={(y) => {
+              if (lenisRef.current) {
+                lenisRef.current.scrollTo(y);
+              } else {
+                window.scrollTo({ top: y, behavior: 'smooth' });
+              }
+            }}
+          />
 
           <section id="formation" className="split">
             <div>
