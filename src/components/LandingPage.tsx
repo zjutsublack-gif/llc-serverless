@@ -671,7 +671,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
             </div>
           </header>
 
-          <ServiceCardDeck onNavigate={(view) => navigateTo(view)} />
+          <ServiceCardDeck onNavigate={(view, anchor) => navigateTo(view, anchor)} />
 
           <section id="formation" className="split">
             <div>
