@@ -49,6 +49,32 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
   const [menuSubKey, setMenuSubKey] = useState<'Services' | 'Company' | null>(null);
   const [openSteps, setOpenSteps] = useState<Record<string, boolean>>({});
   const [localTime, setLocalTime] = useState<string>(() => formatLocalTime());
+  const [onLightBar, setOnLightBar] = useState(false);
+
+  // Switch transparent frosted bar text color when hovering over white/pastel bands
+  useEffect(() => {
+    const checkSurface = () => {
+      const root = rootRef.current;
+      if (!root) return;
+      const barY = 44; // midpoint of the floating header pill
+      const lightTargets = root.querySelectorAll('.deck-showcase, header.svc');
+      let isLight = false;
+      lightTargets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= barY && rect.bottom >= barY) {
+          isLight = true;
+        }
+      });
+      setOnLightBar(isLight);
+    };
+    checkSurface();
+    window.addEventListener('scroll', checkSurface, { passive: true });
+    window.addEventListener('resize', checkSurface, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', checkSurface);
+      window.removeEventListener('resize', checkSurface);
+    };
+  }, [activeView]);
 
   // Sync inert attribute on drawer menu when closed
   useEffect(() => {
@@ -471,7 +497,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
   return (
     <div ref={rootRef} className={`foundra-landing${menuOpen ? ' menu-open' : ''}`}>
       {/* Floating glass top bar */}
-      <div className="bar">
+      <div className={`bar${onLightBar ? ' on-light' : ''}`}>
         <a
           className="logo"
           href="#top"
