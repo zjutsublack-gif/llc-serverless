@@ -15,6 +15,7 @@ import {
   ServiceDetailPageData,
   TimelineStep,
 } from '../data/landingContent';
+import { ServiceCardDeck } from './ServiceCardDeck';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -643,6 +644,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
               </div>
             </div>
           </header>
+
+          <ServiceCardDeck onNavigate={(view) => navigateTo(view)} />
 
           <section id="formation" className="split">
             <div>
