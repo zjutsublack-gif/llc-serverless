@@ -743,6 +743,75 @@ export const SERVICE_PAGES: Record<
   },
 };
 
+export interface MegaMenuLinkItem {
+  label: string;
+  price: string;
+  href: string;
+  view: LandingViewId;
+  anchor?: string;
+}
+
+export const MEGA_MENU_BUSINESS: MegaMenuLinkItem[] = [
+  { label: 'LLC & C-Corp formation', price: 'From $348', href: '#p-formation', view: 'formation' },
+  { label: 'Registered agent', price: 'Included', href: '#p-registered-agent', view: 'registered-agent' },
+  { label: 'EIN & Tax ID', price: '$99', href: '#p-ein', view: 'ein' },
+  { label: 'ITIN application', price: '$249', href: '#p-itin', view: 'itin' },
+  { label: 'Operating agreement', price: 'Ask us', href: '#p-operating-agreement', view: 'operating-agreement' },
+  { label: 'Annual compliance', price: 'Ask us', href: '#p-annual-compliance', view: 'annual-compliance' },
+  { label: 'US bank account', price: 'From $129', href: '#p-bank-account', view: 'bank-account' },
+];
+
+export const MEGA_MENU_IT: Array<MegaMenuLinkItem & { description: string }> = [
+  {
+    label: 'Web & App Development',
+    price: 'Custom',
+    href: '#p-services',
+    view: 'services',
+    anchor: 'it-services',
+    description: 'Production web apps, customer portals, and mobile products built to scale.',
+  },
+  {
+    label: 'UI/UX & Product Design',
+    price: 'Custom',
+    href: '#p-services',
+    view: 'services',
+    anchor: 'it-services',
+    description: 'Design systems, user flows, prototypes, and high-converting marketing sites.',
+  },
+  {
+    label: 'AI & Automation',
+    price: 'Custom',
+    href: '#p-services',
+    view: 'services',
+    anchor: 'it-services',
+    description: 'Workflow automation, internal copilots, document parsing, and API integrations.',
+  },
+  {
+    label: 'Cloud & DevOps',
+    price: 'Custom',
+    href: '#p-services',
+    view: 'services',
+    anchor: 'it-services',
+    description: 'Infrastructure setup, CI/CD pipelines, monitoring, and cost optimization.',
+  },
+  {
+    label: 'Custom Software',
+    price: 'Custom',
+    href: '#p-services',
+    view: 'services',
+    anchor: 'it-services',
+    description: 'Bespoke internal platforms, ERP connectors, and multi-tenant SaaS backends.',
+  },
+  {
+    label: 'Cybersecurity & Support',
+    price: 'Custom',
+    href: '#p-services',
+    view: 'services',
+    anchor: 'it-services',
+    description: 'Security audits, access hardening, compliance readiness, and ongoing support.',
+  },
+];
+
 export const MENU_SECTIONS: Record<
   'Services' | 'Company',
   Array<{ label: string; href: string; view?: LandingViewId; anchor?: string }>
@@ -761,3 +830,4 @@ export const MENU_SECTIONS: Record<
     { label: 'FAQ', href: '#faq', view: 'index', anchor: 'faq' },
   ],
 };
+
