@@ -825,6 +825,216 @@
   color: var(--fl-mute);
 }
 
+/* Redesigned Filterable FAQ Accordion with Pure White Glow (No Purple) */
+.foundra-landing section.faq-section {
+  max-width: 1120px;
+  padding: 110px 6vw 120px;
+}
+
+.foundra-landing .faq-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 34px;
+}
+
+.foundra-landing .faq-header h2 {
+  font-size: clamp(2.4rem, 5vw, 3.85rem);
+  letter-spacing: -0.035em;
+  margin-bottom: 14px;
+}
+
+.foundra-landing .faq-subtitle {
+  color: #a6b2c9;
+  font-size: 16.5px;
+  line-height: 1.55;
+  max-width: 48ch;
+  margin-bottom: 26px;
+}
+
+.foundra-landing .faq-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.foundra-landing .faq-filter-btn {
+  border: 0;
+  background: transparent;
+  color: #b7c2d6;
+  font: 500 14px/1.2 "DM Sans", sans-serif;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.foundra-landing .faq-filter-btn:hover {
+  color: #ffffff;
+}
+
+.foundra-landing .faq-filter-btn.is-active {
+  background: #ffffff;
+  color: #0b0f1c;
+  font-weight: 600;
+}
+
+.foundra-landing .faq-filter-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.foundra-landing .faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.foundra-landing .faq-item {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0d121d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.32s ease,
+    background-color 0.28s ease;
+}
+
+/* Pure white subtle radial spotlight / rim glow (zero purple) */
+.foundra-landing .faq-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      520px circle at var(--faq-x, 50%) var(--faq-y, 0%),
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.05) 38%,
+      rgba(255, 255, 255, 0) 72%
+    );
+  transition: opacity 0.3s ease;
+}
+
+.foundra-landing .faq-item:hover,
+.foundra-landing .faq-item.is-open {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.015) 100%),
+    #0d121d;
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 16px 40px -18px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.foundra-landing .faq-item:hover::before,
+.foundra-landing .faq-item.is-open::before {
+  opacity: 1;
+}
+
+.foundra-landing .faq-trigger {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  cursor: pointer;
+}
+
+.foundra-landing .faq-trigger:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: -3px;
+  border-radius: 18px;
+}
+
+.foundra-landing .faq-question {
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #f3f6fc;
+}
+
+.foundra-landing .faq-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f3f6fc;
+  transition:
+    transform 0.3s var(--fl-ease),
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.foundra-landing .faq-item:hover .faq-icon {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.foundra-landing .faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0b0f1c;
+}
+
+.foundra-landing .faq-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.38s var(--fl-ease), visibility 0.38s;
+}
+
+.foundra-landing .faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.foundra-landing .faq-panel-inner {
+  overflow: hidden;
+}
+
+.foundra-landing .faq-panel-inner p {
+  padding: 0 26px 24px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #b4c0d4;
+  max-width: 72ch;
+}
+
+@media (max-width: 700px) {
+  .foundra-landing .faq-trigger {
+    padding: 18px 20px;
+    gap: 14px;
+  }
+  .foundra-landing .faq-panel-inner p {
+    padding: 0 20px 20px;
+    font-size: 14.5px;
+  }
+}
+
 .foundra-landing .ui {
   perspective: 900px;
   margin-bottom: 32px;
