@@ -24,6 +24,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface LandingPageProps {
   onOpenAuth: (mode: 'login' | 'signup') => void;
+  onPreloadAuth?: () => void;
 }
 
 function parseHash(): { view: LandingViewId; anchor: string } {
@@ -41,7 +42,7 @@ function formatLocalTime(): string {
   return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
-export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
+export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadAuth }) => {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -1028,6 +1029,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
         <button
           type="button"
           className="signin-link"
+          onPointerEnter={onPreloadAuth}
+          onFocus={onPreloadAuth}
           onClick={() => {
             closeMenu();
             onOpenAuth('login');
@@ -1038,6 +1041,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
         <button
           type="button"
           className="btn"
+          onPointerEnter={onPreloadAuth}
+          onFocus={onPreloadAuth}
           onClick={() => {
             closeMenu();
             onOpenAuth('signup');
@@ -1050,6 +1055,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
           className="burger"
           aria-expanded={menuOpen}
           aria-controls="foundra-landing-menu"
+          onPointerEnter={onPreloadAuth}
           onClick={() => {
             setMegaOpen(false);
             if (menuOpen) {
@@ -1172,6 +1178,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
               <button
                 type="button"
                 className="btn"
+                onPointerEnter={onPreloadAuth}
+                onFocus={onPreloadAuth}
                 onClick={() => onOpenAuth('signup')}
               >
                 Start your company
