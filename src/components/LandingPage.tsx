@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import {
   ALL_SERVICE_LINKS,
+  FaqCategory,
   HOME_FAQS,
   HOME_TOOLS,
   LandingViewId,
@@ -52,8 +53,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
   const [megaOpen, setMegaOpen] = useState(false);
   const [menuSubKey, setMenuSubKey] = useState<'Services' | 'Company' | null>(null);
   const [openSteps, setOpenSteps] = useState<Record<string, boolean>>({});
+  const [faqFilter, setFaqFilter] = useState<'All' | FaqCategory>('All');
+  const [openFaqId, setOpenFaqId] = useState<string | null>(null);
   const [localTime, setLocalTime] = useState<string>(() => formatLocalTime());
   const [onLightBar, setOnLightBar] = useState(false);
+
+  const filteredFaqs =
+    faqFilter === 'All'
+      ? HOME_FAQS
+      : HOME_FAQS.filter((item) => item.category === faqFilter);
+
+  const handleFaqPointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    el.style.setProperty('--faq-x', `${x.toFixed(1)}%`);
+    el.style.setProperty('--faq-y', `${y.toFixed(1)}%`);
+  }, []);
 
   const anyOverlayOpen = menuOpen || megaOpen;
   const isServicesWide = menuOpen && menuSubKey === 'Services';
@@ -1385,14 +1402,78 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth }) => {
             </ul>
           </section>
 
-          <section id="faq">
-            <h2>Common questions</h2>
-            {HOME_FAQS.map((faq) => (
-              <details key={faq.q}>
-                <summary>{faq.q}</summary>
-                <p>{faq.a}</p>
-              </details>
-            ))}
+          <section id="faq" className="faq-section">
+            <div className="faq-header">
+              <h2>Common questions</h2>
+              <p className="faq-subtitle">
+                Quick answers on US company formation, banking, and our IT engineering track.
+              </p>
+              <div className="faq-filters" role="tablist" aria-label="Filter questions">
+                {(['All', 'Business', 'IT Services'] as const).map((tab) => {
+                  const isActive = faqFilter === tab;
+                  return (
+                    <button
+                      key={tab}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`faq-filter-btn${isActive ? ' is-active' : ''}`}
+                      onClick={() => {
+                        setFaqFilter(tab);
+                        setOpenFaqId(null);
+                        window.setTimeout(() => ScrollTrigger.refresh(), 60);
+                      }}
+                    >
+                      {tab}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="faq-list">
+              {filteredFaqs.map((faq) => {
+                const isOpen = openFaqId === faq.id;
+                return (
+                  <div
+                    key={faq.id}
+                    className={`faq-item${isOpen ? ' is-open' : ''}`}
+                    onPointerMove={handleFaqPointerMove}
+                  >
+                    <button
+                      type="button"
+                      className="faq-trigger"
+                      aria-expanded={isOpen}
+                      aria-controls={`${faq.id}-panel`}
+                      onClick={() =>
+                        setOpenFaqId((prev) => (prev === faq.id ? null : faq.id))
+                      }
+                    >
+                      <span className="faq-question">{faq.q}</span>
+                      <span className="faq-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                          <path
+                            d="M7 2.5V11.5M2.5 7H11.5"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </span>
+                    </button>
+                    <div
+                      id={`${faq.id}-panel`}
+                      className="faq-panel"
+                      onTransitionEnd={() => ScrollTrigger.refresh()}
+                    >
+                      <div className="faq-panel-inner">
+                        <p>{faq.a}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </section>
 
           <footer id="start">
