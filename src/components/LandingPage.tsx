@@ -205,10 +205,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
     setMenuOpen(false);
     setMegaOpen(false);
     setMenuSubKey(null);
-    const nextHash = view === 'index' ? (anchor ? `#${anchor}` : '#top') : `#p-${view}`;
-    if (window.location.hash !== nextHash) {
-      window.history.pushState({}, '', nextHash);
-    }
     setActiveView(view);
 
     window.setTimeout(() => {
