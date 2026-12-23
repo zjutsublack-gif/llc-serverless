@@ -406,66 +406,98 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 150px 5vw 80px;
+  padding: 150px 5vw 100px;
+  overflow: hidden;
+  background:
+    radial-gradient(85% 58% at 50% -6%, rgba(59, 130, 246, 0.34) 0%, rgba(30, 58, 138, 0.16) 44%, rgba(6, 10, 20, 0) 76%),
+    radial-gradient(56% 42% at 16% 74%, rgba(255, 139, 61, 0.20) 0%, rgba(255, 139, 61, 0) 72%),
+    radial-gradient(58% 46% at 86% 68%, rgba(56, 189, 248, 0.18) 0%, rgba(56, 189, 248, 0) 74%),
+    linear-gradient(180deg, #050811 0%, #0a1428 46%, #0c172d 78%, #070d19 100%);
+}
+
+/* Subtle architectural grid masked toward the center */
+.foundra-landing .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(226, 232, 240, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 232, 240, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 34%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 34%, #000 18%, transparent 78%);
 }
 
 .foundra-landing .hero > *:not(.orb) {
   position: relative;
-  animation: fl-rise 1s var(--fl-ease) both;
+  z-index: 1;
+}
+
+.foundra-landing .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 1;
+  will-change: transform, opacity;
 }
 
 .foundra-landing .hero p {
-  color: var(--fl-mute);
+  color: #b4c2dc;
   margin: 22px 0 28px;
-  animation-delay: 0.12s;
-}
-
-.foundra-landing .hero > .btn {
-  animation-delay: 0.22s;
 }
 
 .foundra-landing .orb {
   position: absolute;
-  width: 42vw;
-  height: 42vw;
+  width: 44vw;
+  height: 44vw;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.35;
-  animation: fl-drift 14s ease-in-out infinite alternate;
+  filter: blur(110px);
+  opacity: 0.34;
+  animation: fl-drift 16s ease-in-out infinite alternate;
   pointer-events: none;
+  z-index: 0;
 }
 
 .foundra-landing .orb.a {
-  background: #ff8a70;
-  left: -12vw;
-  top: 5%;
+  background: radial-gradient(circle, #3b82f6 0%, #1e40af 55%, transparent 75%);
+  left: -14vw;
+  top: -8%;
 }
 
 .foundra-landing .orb.b {
-  background: #9b6bff;
-  right: -10vw;
-  top: 0;
+  background: radial-gradient(circle, #ff8b3d 0%, #ea580c 45%, transparent 72%);
+  right: -14vw;
+  top: 28%;
+  opacity: 0.24;
   animation-delay: -5s;
 }
 
 .foundra-landing .orb.c {
-  background: #2fd3a0;
-  left: 30vw;
-  top: 55%;
+  background: radial-gradient(circle, #38bdf8 0%, #0284c7 48%, transparent 74%);
+  left: 26vw;
+  top: 52%;
+  opacity: 0.22;
   animation-delay: -9s;
 }
 
 .foundra-landing .stage {
-  perspective: 1400px;
+  perspective: 1600px;
   width: min(1000px, 100%);
   margin-top: 70px;
+  transform-style: preserve-3d;
 }
 
 .foundra-landing .scene {
   position: relative;
   transform-style: preserve-3d;
-  transform: rotateX(calc(var(--tilt, 22deg) + var(--my, 0deg))) rotateY(var(--mx, 0deg));
-  transition: transform 0.5s var(--fl-ease);
+  transform:
+    scale(var(--hero-scale, 1))
+    translate3d(0, var(--hero-y, 0px), 0)
+    rotateX(calc(var(--tilt, 24deg) + var(--my, 0deg)))
+    rotateY(var(--mx, 0deg));
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
 }
 
 .foundra-landing .panel {
@@ -1511,10 +1543,10 @@
   }
   .foundra-landing .hero {
     background:
-      radial-gradient(circle at 0 12%, #ff8a7055, transparent 45%),
-      radial-gradient(circle at 100% 4%, #9b6bff66, transparent 45%),
-      radial-gradient(circle at 50% 35%, #2fd3a040, transparent 40%),
-      var(--fl-bg);
+      radial-gradient(95% 50% at 50% 0%, rgba(59, 130, 246, 0.38) 0%, rgba(30, 58, 138, 0.16) 48%, transparent 78%),
+      radial-gradient(75% 42% at 10% 78%, rgba(255, 139, 61, 0.22) 0%, transparent 70%),
+      radial-gradient(70% 44% at 92% 62%, rgba(56, 189, 248, 0.2) 0%, transparent 72%),
+      linear-gradient(180deg, #050811 0%, #0a1428 52%, #070d19 100%);
   }
   .foundra-landing .orb {
     display: none;
@@ -1543,13 +1575,24 @@
   }
 }
 
-/* Full-bleed White Service Card Deck Showcase below Hero */
-.foundra-landing section.deck-showcase {
+/* Full-bleed White Pinned Scroll-Swipe Card Deck below Hero */
+.foundra-landing .deck-scroll-track {
   position: relative;
+  width: 100%;
+  height: 360vh;
+  margin: 0;
+  background: transparent;
+}
+
+.foundra-landing section.deck-showcase {
+  position: sticky;
+  top: 0;
   max-width: none;
   width: 100%;
+  height: 100dvh;
+  min-height: 620px;
   margin: 0;
-  padding: 112px 0 72px;
+  padding: 96px 0 60px;
   background: #ffffff;
   color: #12131a;
   overflow: hidden;
@@ -1558,6 +1601,10 @@
   align-items: center;
   justify-content: center;
   outline: none;
+  perspective: 1600px;
+  border-radius: var(--deck-radius, 0px) var(--deck-radius, 0px) 0 0;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.34);
+  will-change: border-radius;
 }
 
 .foundra-landing .deck-bg-marquee {
@@ -1576,6 +1623,10 @@
 .foundra-landing .deck-bg-row {
   overflow: hidden;
   white-space: nowrap;
+}
+
+.foundra-landing .deck-bg-parallax {
+  will-change: transform;
 }
 
 .foundra-landing .deck-bg-track {
@@ -1597,10 +1648,18 @@
 .foundra-landing .deck-stage {
   position: relative;
   z-index: 2;
-  width: min(510px, 88vw);
-  height: 310px;
-  margin: 12px auto 52px;
+  width: min(520px, 88vw);
+  height: 318px;
+  margin: 12px auto 48px;
   touch-action: pan-y;
+  transform-style: preserve-3d;
+  transform:
+    translate3d(0, var(--deck-y, 0px), 0)
+    scale(var(--deck-scale, 1))
+    rotateX(calc(var(--deck-rx, 0deg) + var(--deck-my, 0deg)))
+    rotateY(calc(var(--deck-ry, 0deg) + var(--deck-mx, 0deg)));
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
 }
 
 .foundra-landing .deck-card {
@@ -1613,7 +1672,12 @@
   padding: 32px 34px 26px;
   background: #060c14;
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 32px 68px -18px rgba(5, 11, 24, 0.36),
+    0 12px 28px -10px rgba(5, 11, 24, 0.22);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
   transition:
     transform 0.55s var(--fl-ease),
     opacity 0.45s var(--fl-ease),
@@ -1622,11 +1686,25 @@
   will-change: transform, opacity;
 }
 
+/* Disable CSS transition when GSAP scrubs transforms frame-by-frame */
+.foundra-landing section.deck-showcase.is-scroll-deck .deck-card {
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.foundra-landing section.deck-showcase.is-scroll-deck .deck-card.is-front {
+  cursor: grab;
+}
+
+.foundra-landing section.deck-showcase.is-scroll-deck .deck-card.is-front:active {
+  cursor: grabbing;
+}
+
 .foundra-landing .deck-card.pos-0 {
   z-index: 4;
   opacity: 1;
   background: #060c14;
-  transform: translate(0, 0) rotate(-1.8deg) scale(1);
+  transform: translate3d(0, 0, 24px) rotate(-1.8deg) scale(1);
   box-shadow:
     0 34px 70px -18px rgba(5, 11, 24, 0.38),
     0 14px 32px -10px rgba(5, 11, 24, 0.24);
@@ -1637,7 +1715,14 @@
   opacity: 0.94;
   background: #1a2230;
   cursor: pointer;
-  transform: translate(14px, 18px) rotate(1.6deg) scale(0.985);
+  transform:
+    translate3d(
+      calc(16px * var(--deck-spread, 1)),
+      calc(20px * var(--deck-spread, 1)),
+      -26px
+    )
+    rotate(calc(2.2deg * var(--deck-spread, 1)))
+    scale(0.985);
   box-shadow: 0 22px 46px -16px rgba(5, 11, 24, 0.24);
 }
 
@@ -1646,7 +1731,14 @@
   opacity: 0.72;
   background: #232c3d;
   cursor: pointer;
-  transform: translate(-12px, 24px) rotate(-3.4deg) scale(0.96);
+  transform:
+    translate3d(
+      calc(-14px * var(--deck-spread, 1)),
+      calc(26px * var(--deck-spread, 1)),
+      -64px
+    )
+    rotate(calc(-3.8deg * var(--deck-spread, 1)))
+    scale(0.96);
   box-shadow: 0 18px 36px -16px rgba(5, 11, 24, 0.16);
 }
 
@@ -1654,7 +1746,7 @@
   z-index: 1;
   opacity: 0;
   pointer-events: none;
-  transform: translate(-24px, 32px) rotate(-5deg) scale(0.93);
+  transform: translate3d(-26px, 34px, -96px) rotate(-5.5deg) scale(0.93);
 }
 
 .foundra-landing .deck-card-top {
@@ -1738,9 +1830,42 @@
   position: relative;
   z-index: 2;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.foundra-landing .deck-controls-row {
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 18px;
+}
+
+.foundra-landing .deck-progress {
+  width: 148px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(18, 22, 34, 0.1);
+  overflow: hidden;
+}
+
+.foundra-landing .deck-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #060c14;
+  transform-origin: left center;
+  transform: scaleX(0.25);
+  will-change: transform;
+}
+
+.foundra-landing .deck-scroll-hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  letter-spacing: 0.01em;
 }
 
 .foundra-landing .deck-arrow {
@@ -1755,10 +1880,17 @@
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
-  transition: border-color 0.25s, transform 0.25s var(--fl-ease), box-shadow 0.25s;
+  transition: border-color 0.25s, transform 0.25s var(--fl-ease), box-shadow 0.25s, opacity 0.2s;
 }
 
-.foundra-landing .deck-arrow:hover {
+.foundra-landing .deck-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.foundra-landing .deck-arrow:not(:disabled):hover {
   border-color: #12131a;
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(5, 11, 24, 0.08);
@@ -1779,12 +1911,16 @@
 }
 
 @media (max-width: 700px) {
+  .foundra-landing .deck-scroll-track {
+    height: 310vh;
+  }
   .foundra-landing section.deck-showcase {
-    padding: 80px 0 56px;
+    padding: 80px 0 48px;
+    min-height: 540px;
   }
   .foundra-landing .deck-stage {
     height: 330px;
-    margin-bottom: 44px;
+    margin-bottom: 36px;
   }
   .foundra-landing .deck-card {
     padding: 24px 22px 22px;
@@ -1798,6 +1934,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .foundra-landing .deck-scroll-track {
+    height: auto !important;
+  }
+  .foundra-landing section.deck-showcase {
+    position: relative !important;
+    height: auto !important;
+    padding: 96px 0 72px !important;
+  }
+  .foundra-landing .deck-scroll-hint {
+    display: none;
+  }
   .foundra-landing *,
   .foundra-landing *::before,
   .foundra-landing *::after {
