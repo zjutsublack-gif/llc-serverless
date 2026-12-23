@@ -1,0 +1,2445 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "General Sans", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "General Sans", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-canvas: #F4F5F9;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F2F6;
+  --color-obsidian: #121117;
+  --color-brand-purple: #4C1D95;
+  --color-brand-violet: #5B21B6;
+  --color-brand-indigo: #4F46E5;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: #F4F5F9;
+    color: #121117;
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.012em;
+  }
+
+  #root {
+    min-height: 100%;
+    background-color: #F4F5F9;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Signature silky white card with subtle lavender-cool ambient elevation */
+.surface-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFDFE 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 1px 2px rgba(18, 17, 23, 0.028),
+    0 8px 24px -4px rgba(79, 70, 229, 0.045),
+    0 4px 12px -2px rgba(18, 17, 23, 0.025);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card-hover:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 2px 6px rgba(18, 17, 23, 0.035),
+    0 14px 32px -6px rgba(79, 70, 229, 0.09),
+    0 6px 14px -2px rgba(18, 17, 23, 0.035);
+}
+
+.surface-card-soft {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid rgba(235, 236, 242, 0.75);
+  box-shadow:
+    0 1px 2px rgba(18, 17, 23, 0.025),
+    0 6px 20px -4px rgba(79, 70, 229, 0.038);
+}
+
+@media (max-width: 639px) {
+  .surface-card {
+    border-radius: 16px;
+  }
+  .surface-card-soft {
+    border-radius: 15px;
+  }
+}
+
+.surface-input {
+  background-color: #F2F3F7;
+  color: #121117;
+  border: 1px solid transparent;
+  transition: background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.surface-input:hover {
+  background-color: #ECEEF4;
+}
+
+.surface-input:focus {
+  background-color: #FFFFFF;
+  border-color: rgba(79, 70, 229, 0.38);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.09);
+  outline: none;
+}
+
+/* Active sidebar obsidian pill with soft glowing lavender halo */
+.nav-pill-active {
+  background-color: #121117;
+  color: #FFFFFF;
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.16),
+    0 8px 20px -4px rgba(18, 17, 23, 0.24);
+}
+
+/* Dark Velvet Hero Funnel Card matching screenshot glow */
+.velvet-hero-card {
+  background:
+    radial-gradient(62% 95% at 74% 8%, rgba(99, 52, 225, 0.56) 0%, rgba(67, 28, 142, 0.24) 44%, rgba(14, 12, 18, 0) 78%),
+    radial-gradient(40% 60% at 8% 92%, rgba(217, 119, 98, 0.13) 0%, rgba(14, 12, 18, 0) 70%),
+    #0F0D13;
+  box-shadow:
+    0 18px 40px -12px rgba(18, 17, 23, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Pastel Peach/Coral -> Rose/Magenta -> Lavender Formation Funnel Card */
+.formation-funnel-card {
+  background:
+    radial-gradient(65% 88% at 10% 18%, rgba(255, 198, 173, 0.95) 0%, rgba(255, 231, 220, 0) 70%),
+    radial-gradient(62% 85% at 52% 16%, rgba(255, 214, 234, 0.92) 0%, rgba(255, 214, 234, 0) 72%),
+    radial-gradient(68% 92% at 94% 28%, rgba(241, 221, 255, 0.96) 0%, rgba(241, 221, 255, 0) 72%),
+    linear-gradient(125deg, #ffe7dc 0%, #ffd6ea 52%, #f1ddff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 18px 40px -16px rgba(186, 128, 196, 0.28),
+    0 4px 12px -2px rgba(18, 17, 23, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Dark Obsidian Conversion/Completion Gauge Card */
+.velvet-gauge-card {
+  background:
+    radial-gradient(75% 70% at 15% 4%, rgba(176, 86, 118, 0.18) 0%, rgba(16, 14, 20, 0) 68%),
+    radial-gradient(65% 65% at 92% 95%, rgba(79, 70, 229, 0.22) 0%, rgba(16, 14, 20, 0) 72%),
+    #110F15;
+  box-shadow:
+    0 18px 40px -12px rgba(18, 17, 23, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Radiant Royal Purple Card (Invite & Earn / Active Pool) */
+.velvet-purple-card {
+  background:
+    radial-gradient(95% 95% at 100% 0%, rgba(109, 40, 217, 0.96) 0%, rgba(67, 24, 152, 0.72) 42%, rgba(21, 16, 52, 0) 84%),
+    linear-gradient(155deg, #17123C 0%, #2C1874 55%, #47219A 100%);
+  box-shadow:
+    0 16px 36px -10px rgba(44, 24, 116, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.tabular-nums {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft dreamy pastel mesh headers for Formation Plan pricing cards */
+.pricing-mesh-coral {
+  background:
+    radial-gradient(65% 65% at 22% 8%, rgba(255, 138, 128, 0.72) 0%, rgba(255, 138, 128, 0) 68%),
+    radial-gradient(70% 70% at 92% 16%, rgba(226, 132, 255, 0.56) 0%, rgba(226, 132, 255, 0) 66%),
+    radial-gradient(80% 75% at 88% 96%, rgba(255, 114, 118, 0.72) 0%, rgba(255, 114, 118, 0) 68%),
+    radial-gradient(60% 60% at 8% 88%, rgba(255, 198, 186, 0.6) 0%, rgba(255, 198, 186, 0) 66%),
+    linear-gradient(155deg, #FFF5F5 0%, #FFFFFF 52%, #FFF1F3 100%);
+}
+
+.pricing-mesh-mint {
+  background:
+    radial-gradient(65% 65% at 20% 6%, rgba(134, 239, 172, 0.72) 0%, rgba(134, 239, 172, 0) 68%),
+    radial-gradient(70% 70% at 90% 14%, rgba(216, 146, 255, 0.58) 0%, rgba(216, 146, 255, 0) 66%),
+    radial-gradient(80% 75% at 90% 94%, rgba(110, 231, 183, 0.7) 0%, rgba(110, 231, 183, 0) 68%),
+    radial-gradient(60% 60% at 8% 88%, rgba(209, 250, 229, 0.62) 0%, rgba(209, 250, 229, 0) 66%),
+    linear-gradient(155deg, #F2FDF7 0%, #FFFFFF 52%, #F3FAF6 100%);
+}
+
+.pricing-mesh-sky {
+  background:
+    radial-gradient(65% 65% at 22% 8%, rgba(165, 180, 252, 0.68) 0%, rgba(165, 180, 252, 0) 68%),
+    radial-gradient(72% 70% at 90% 12%, rgba(232, 138, 255, 0.6) 0%, rgba(232, 138, 255, 0) 66%),
+    radial-gradient(80% 75% at 90% 94%, rgba(147, 197, 253, 0.74) 0%, rgba(147, 197, 253, 0) 68%),
+    radial-gradient(60% 60% at 8% 88%, rgba(224, 231, 255, 0.65) 0%, rgba(224, 231, 255, 0) 66%),
+    linear-gradient(155deg, #F4F6FF 0%, #FFFFFF 52%, #F2F6FF 100%);
+}
+
+/* Pastel top-to-white mesh cards for Launch & Compliance Services Hub */
+.service-mesh-coral {
+  background:
+    radial-gradient(70% 62% at 8% 6%, rgba(255, 168, 138, 0.56) 0%, rgba(255, 168, 138, 0) 70%),
+    radial-gradient(72% 64% at 90% 6%, rgba(224, 152, 255, 0.54) 0%, rgba(224, 152, 255, 0) 70%),
+    linear-gradient(180deg, rgba(255, 240, 246, 0.85) 0%, #FFFFFF 64%, #FFFFFF 100%);
+}
+
+.service-mesh-mint {
+  background:
+    radial-gradient(72% 62% at 10% 6%, rgba(125, 235, 186, 0.56) 0%, rgba(125, 235, 186, 0) 70%),
+    radial-gradient(72% 64% at 90% 6%, rgba(196, 158, 255, 0.54) 0%, rgba(196, 158, 255, 0) 70%),
+    linear-gradient(180deg, rgba(238, 252, 246, 0.85) 0%, #FFFFFF 64%, #FFFFFF 100%);
+}
+
+.service-mesh-amber {
+  background:
+    radial-gradient(72% 62% at 10% 6%, rgba(253, 212, 130, 0.58) 0%, rgba(253, 212, 130, 0) 70%),
+    radial-gradient(72% 64% at 90% 6%, rgba(255, 154, 178, 0.5) 0%, rgba(255, 154, 178, 0) 70%),
+    linear-gradient(180deg, rgba(255, 246, 234, 0.85) 0%, #FFFFFF 64%, #FFFFFF 100%);
+}
+
+.service-mesh-sky {
+  background:
+    radial-gradient(72% 62% at 10% 6%, rgba(147, 197, 253, 0.58) 0%, rgba(147, 197, 253, 0) 70%),
+    radial-gradient(72% 64% at 90% 6%, rgba(226, 160, 255, 0.52) 0%, rgba(226, 160, 255, 0) 70%),
+    linear-gradient(180deg, rgba(239, 246, 255, 0.85) 0%, #FFFFFF 64%, #FFFFFF 100%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(18, 17, 23, 0.12);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(18, 17, 23, 0.24);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes trackShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes nodeHalo {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.progress-track-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-track-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: trackShimmer 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.node-halo-pulse {
+  animation: nodeHalo 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Foundra Public Landing Page (scoped under .foundra-landing)
+   ========================================================================== */
+.foundra-landing {
+  --fl-bg: #050b18;
+  --fl-ink: #eef1fb;
+  --fl-mute: #9aa6c4;
+  --fl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  min-height: 100vh;
+  font: 400 17px/1.6 "DM Sans", system-ui, sans-serif;
+  background: var(--fl-bg);
+  color: var(--fl-ink);
+  overflow-x: clip;
+  letter-spacing: normal;
+}
+
+.foundra-landing *,
+.foundra-landing *::before,
+.foundra-landing *::after {
+  box-sizing: border-box;
+}
+
+.foundra-landing h1,
+.foundra-landing h2,
+.foundra-landing h3,
+.foundra-landing h4,
+.foundra-landing p,
+.foundra-landing ul,
+.foundra-landing ol,
+.foundra-landing dl,
+.foundra-landing dd {
+  margin: 0;
+}
+
+.foundra-landing a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.foundra-landing a:focus-visible {
+  outline: 3px solid #8fb8ff;
+  outline-offset: 3px;
+}
+
+.foundra-landing h1,
+.foundra-landing h2,
+.foundra-landing h3 {
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.foundra-landing h1 {
+  font-size: clamp(2.8rem, 8vw, 6.8rem);
+  max-width: 12ch;
+}
+
+.foundra-landing h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 3rem;
+}
+
+.foundra-landing .logo {
+  font-weight: 700;
+}
+
+.foundra-landing .btn {
+  display: inline-block;
+  background: #fff;
+  color: #0b0f1c;
+  padding: 11px 24px;
+  border-radius: 99px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: transform 0.4s var(--fl-ease), box-shadow 0.4s;
+}
+
+.foundra-landing .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px #7aa2ff55;
+}
+
+.foundra-landing .btn:focus-visible {
+  outline: 3px solid #8fb8ff;
+  outline-offset: 3px;
+}
+
+/* Hero */
+.foundra-landing .hero {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 150px 5vw 100px;
+  overflow: hidden;
+  background:
+    radial-gradient(85% 58% at 50% -6%, rgba(59, 130, 246, 0.34) 0%, rgba(30, 58, 138, 0.16) 44%, rgba(6, 10, 20, 0) 76%),
+    radial-gradient(56% 42% at 16% 74%, rgba(255, 139, 61, 0.20) 0%, rgba(255, 139, 61, 0) 72%),
+    radial-gradient(58% 46% at 86% 68%, rgba(56, 189, 248, 0.18) 0%, rgba(56, 189, 248, 0) 74%),
+    linear-gradient(180deg, #050811 0%, #0a1428 46%, #0c172d 78%, #070d19 100%);
+}
+
+/* Subtle architectural grid masked toward the center */
+.foundra-landing .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(226, 232, 240, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 232, 240, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 34%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 72% 62% at 50% 34%, #000 18%, transparent 78%);
+}
+
+.foundra-landing .hero > *:not(.orb) {
+  position: relative;
+  z-index: 1;
+}
+
+.foundra-landing .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+.foundra-landing .hero p {
+  color: #b4c2dc;
+  margin: 22px 0 28px;
+}
+
+.foundra-landing .orb {
+  position: absolute;
+  width: 44vw;
+  height: 44vw;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.34;
+  animation: fl-drift 16s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.foundra-landing .orb.a {
+  background: radial-gradient(circle, #3b82f6 0%, #1e40af 55%, transparent 75%);
+  left: -14vw;
+  top: -8%;
+}
+
+.foundra-landing .orb.b {
+  background: radial-gradient(circle, #ff8b3d 0%, #ea580c 45%, transparent 72%);
+  right: -14vw;
+  top: 28%;
+  opacity: 0.24;
+  animation-delay: -5s;
+}
+
+.foundra-landing .orb.c {
+  background: radial-gradient(circle, #38bdf8 0%, #0284c7 48%, transparent 74%);
+  left: 26vw;
+  top: 52%;
+  opacity: 0.22;
+  animation-delay: -9s;
+}
+
+.foundra-landing .stage {
+  perspective: 1600px;
+  width: min(1000px, 100%);
+  margin-top: 70px;
+  transform-style: preserve-3d;
+}
+
+.foundra-landing .scene {
+  position: relative;
+  transform-style: preserve-3d;
+  transform:
+    scale(var(--hero-scale, 1))
+    translate3d(0, var(--hero-y, 0px), 0)
+    rotateX(calc(var(--tilt, 24deg) + var(--my, 0deg)))
+    rotateY(var(--mx, 0deg));
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.foundra-landing .panel {
+  display: flex;
+  text-align: left;
+  background: #f4f5f9;
+  color: #12131a;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 60px 100px #000a;
+}
+
+.foundra-landing .panel aside {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 22%;
+  background: #fff;
+  padding: 20px 14px;
+  font-size: 14px;
+}
+
+.foundra-landing .panel aside b {
+  margin-bottom: 10px;
+}
+
+.foundra-landing .panel aside span {
+  padding: 5px 14px;
+  border-radius: 99px;
+}
+
+.foundra-landing .panel aside .on {
+  background: #0d0d14;
+  color: #fff;
+}
+
+.foundra-landing .panel main {
+  flex: 1;
+  padding: 28px;
+}
+
+.foundra-landing .tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.foundra-landing .tiles i {
+  font-style: normal;
+  font-weight: 700;
+  height: 130px;
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.foundra-landing .peach {
+  background: linear-gradient(135deg, #ffc9ba, #fff 55%, #edc4fb);
+}
+
+.foundra-landing .mint {
+  background: linear-gradient(135deg, #aef2d6, #fff 55%, #d6ccfc);
+}
+
+.foundra-landing .sun {
+  background: linear-gradient(135deg, #fbe0ac, #fff 55%, #ffc6cf);
+}
+
+.foundra-landing .sky {
+  background: linear-gradient(135deg, #bddcff, #fff 55%, #e6cbfd);
+}
+
+.foundra-landing .lilac {
+  background: linear-gradient(135deg, #d9d0ff, #fff 55%, #bdeee4);
+}
+
+.foundra-landing .chip {
+  position: absolute;
+  background: #ffffffee;
+  color: #12131a;
+  padding: 14px 20px;
+  border-radius: 16px;
+  box-shadow: 0 24px 50px #0008;
+  animation: fl-float 6s ease-in-out infinite;
+}
+
+.foundra-landing .chip b {
+  margin-left: 10px;
+}
+
+.foundra-landing .chip.one {
+  left: -30px;
+  top: 18%;
+  transform: translateZ(90px);
+}
+
+.foundra-landing .chip.two {
+  right: -20px;
+  top: 8%;
+  transform: translateZ(140px);
+  animation-delay: -2s;
+}
+
+.foundra-landing .chip.three {
+  right: 8%;
+  bottom: -24px;
+  transform: translateZ(110px);
+  animation-delay: -4s;
+}
+
+/* Sections & Sticky Stacking Cards */
+.foundra-landing section {
+  padding: 110px 6vw;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.foundra-landing .card {
+  position: sticky;
+  top: calc(110px + var(--i) * 22px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  min-height: 380px;
+  margin-bottom: 12vh;
+  padding: clamp(26px, 5vw, 60px);
+  border-radius: 32px;
+  color: #12131a;
+  box-shadow: 0 -20px 50px #0006;
+}
+
+.foundra-landing .card h3 {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+}
+
+.foundra-landing .card p {
+  max-width: 46ch;
+  margin: 18px 0 28px;
+  color: #454a5c;
+}
+
+.foundra-landing .card .btn {
+  background: #0d0d14;
+  color: #fff;
+}
+
+.foundra-landing .card strong {
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-align: right;
+  font-weight: 700;
+}
+
+.foundra-landing .card small {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+/* Marquee */
+.foundra-landing .marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: clamp(2rem, 6vw, 5rem);
+  font-weight: 500;
+  transform: rotate(-2deg);
+  border-block: 1px solid #ffffff22;
+  padding: 18px 0;
+}
+
+.foundra-landing .marquee div {
+  display: flex;
+  width: max-content;
+  animation: fl-scroll 24s linear infinite;
+}
+
+/* Tools & Footer */
+.foundra-landing .tools {
+  list-style: none;
+  padding: 0;
+}
+
+.foundra-landing .tools li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 0;
+  border-top: 1px solid #ffffff33;
+  color: var(--fl-mute);
+}
+
+.foundra-landing .tools li b {
+  display: block;
+  color: var(--fl-ink);
+  font-size: 1.4rem;
+}
+
+.foundra-landing footer {
+  text-align: center;
+  padding: 100px 4vw 0;
+  overflow: hidden;
+}
+
+.foundra-landing footer h2 {
+  margin-bottom: 28px;
+}
+
+.foundra-landing .giant {
+  font-size: 24vw;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  margin-top: 50px;
+  background: linear-gradient(#fff, #ffffff08);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+@keyframes fl-rise {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+@keyframes fl-drift {
+  to {
+    translate: 8vw 6vw;
+    scale: 1.2;
+  }
+}
+
+@keyframes fl-float {
+  50% {
+    translate: 0 -16px;
+  }
+}
+
+@keyframes fl-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Split, Banking, Details */
+.foundra-landing .split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: start;
+}
+
+.foundra-landing .split p {
+  margin-bottom: 24px;
+  color: var(--fl-mute);
+}
+
+.foundra-landing .lead {
+  font-size: 1.4rem;
+  max-width: 40ch;
+  margin-bottom: 24px;
+}
+
+.foundra-landing .split .lead {
+  color: var(--fl-ink);
+}
+
+.foundra-landing .banks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin: 30px 0;
+  perspective: 1000px;
+}
+
+.foundra-landing .bank {
+  min-height: 280px;
+  border-radius: 28px;
+  padding: 36px;
+  color: #12131a;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.6s var(--fl-ease);
+}
+
+.foundra-landing .bank h3 {
+  font-size: 1.65rem;
+  margin-bottom: 8px;
+}
+
+.foundra-landing .bank:first-child:hover {
+  transform: rotateY(8deg) translateY(-8px);
+}
+
+.foundra-landing .bank:last-child:hover {
+  transform: rotateY(-8deg) translateY(-8px);
+}
+
+.foundra-landing .note {
+  color: var(--fl-mute);
+  margin-bottom: 24px;
+}
+
+.foundra-landing details {
+  border-top: 1px solid #ffffff33;
+  padding: 22px 0;
+}
+
+.foundra-landing summary {
+  cursor: pointer;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.foundra-landing details p {
+  margin-top: 12px;
+  color: var(--fl-mute);
+}
+
+/* Redesigned Filterable FAQ Accordion with Pure White Glow (No Purple) */
+.foundra-landing section.faq-section {
+  max-width: 1120px;
+  padding: 110px 6vw 120px;
+}
+
+.foundra-landing .faq-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 34px;
+}
+
+.foundra-landing .faq-header h2 {
+  font-size: clamp(2.4rem, 5vw, 3.85rem);
+  letter-spacing: -0.035em;
+  margin-bottom: 14px;
+}
+
+.foundra-landing .faq-subtitle {
+  color: #a6b2c9;
+  font-size: 16.5px;
+  line-height: 1.55;
+  max-width: 48ch;
+  margin-bottom: 26px;
+}
+
+.foundra-landing .faq-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.foundra-landing .faq-filter-btn {
+  border: 0;
+  background: transparent;
+  color: #b7c2d6;
+  font: 500 14px/1.2 "DM Sans", sans-serif;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.foundra-landing .faq-filter-btn:hover {
+  color: #ffffff;
+}
+
+.foundra-landing .faq-filter-btn.is-active {
+  background: #ffffff;
+  color: #0b0f1c;
+  font-weight: 600;
+}
+
+.foundra-landing .faq-filter-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.foundra-landing .faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.foundra-landing .faq-item {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0d121d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.32s ease,
+    background-color 0.28s ease;
+}
+
+/* Pure white subtle radial spotlight / rim glow (zero purple) */
+.foundra-landing .faq-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      520px circle at var(--faq-x, 50%) var(--faq-y, 0%),
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.05) 38%,
+      rgba(255, 255, 255, 0) 72%
+    );
+  transition: opacity 0.3s ease;
+}
+
+.foundra-landing .faq-item:hover,
+.foundra-landing .faq-item.is-open {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.015) 100%),
+    #0d121d;
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 16px 40px -18px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.foundra-landing .faq-item:hover::before,
+.foundra-landing .faq-item.is-open::before {
+  opacity: 1;
+}
+
+.foundra-landing .faq-trigger {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  cursor: pointer;
+}
+
+.foundra-landing .faq-trigger:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: -3px;
+  border-radius: 18px;
+}
+
+.foundra-landing .faq-question {
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #f3f6fc;
+}
+
+.foundra-landing .faq-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f3f6fc;
+  transition:
+    transform 0.3s var(--fl-ease),
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.foundra-landing .faq-item:hover .faq-icon {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.foundra-landing .faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0b0f1c;
+}
+
+.foundra-landing .faq-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.38s var(--fl-ease), visibility 0.38s;
+}
+
+.foundra-landing .faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.foundra-landing .faq-panel-inner {
+  overflow: hidden;
+}
+
+.foundra-landing .faq-panel-inner p {
+  padding: 0 26px 24px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #b4c0d4;
+  max-width: 72ch;
+}
+
+@media (max-width: 700px) {
+  .foundra-landing .faq-trigger {
+    padding: 18px 20px;
+    gap: 14px;
+  }
+  .foundra-landing .faq-panel-inner p {
+    padding: 0 20px 20px;
+    font-size: 14.5px;
+  }
+}
+
+.foundra-landing .ui {
+  perspective: 900px;
+  margin-bottom: 32px;
+}
+
+.foundra-landing .win,
+.foundra-landing .plastic {
+  max-width: 360px;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 30px 60px #0009;
+  transform: rotateX(10deg) rotateY(-12deg);
+  animation: fl-float 6s ease-in-out infinite;
+}
+
+.foundra-landing .win {
+  background: #f4f5f9;
+  color: #12131a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.foundra-landing .win span {
+  background: #fff;
+  border-radius: 12px;
+  padding: 9px 14px;
+}
+
+.foundra-landing .win span::before {
+  content: "○  ";
+}
+
+.foundra-landing .win .done::before {
+  content: "✓  ";
+  color: #0c9b6a;
+}
+
+.foundra-landing .win i {
+  display: block;
+  height: 8px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #2fd3a0 50%, #d8dbe6 50%);
+}
+
+.foundra-landing .plastic {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #7b5cff, #2a7fff 55%, #2fd3a0);
+}
+
+.foundra-landing .plastic em {
+  display: block;
+  width: 46px;
+  height: 34px;
+  border-radius: 8px;
+  background: #fbe0ac;
+}
+
+.foundra-landing .plastic span {
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+}
+
+.foundra-landing .wide .plastic {
+  margin: 0 auto;
+}
+
+/* Interactive Flow Timeline */
+.foundra-landing .flow {
+  background: #f4f5f9;
+  color: #12131a;
+  border-radius: 36px;
+  padding: clamp(22px, 5vw, 64px);
+}
+
+.foundra-landing .flow h2 {
+  max-width: 16ch;
+  margin-bottom: 22px;
+}
+
+.foundra-landing .intro {
+  color: #555b6e;
+  max-width: 68ch;
+}
+
+.foundra-landing .total {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  background: #0d0d14;
+  color: #fff;
+  border-radius: 20px;
+  padding: 18px 26px;
+  margin: 28px 0 20px;
+}
+
+.foundra-landing .total strong {
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+.foundra-landing .total small {
+  color: #b9bfd1;
+}
+
+.foundra-landing .hint {
+  color: #555b6e;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.foundra-landing .seq {
+  display: grid;
+  gap: 30px;
+}
+
+.foundra-landing .step {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e3e5ee;
+  border-radius: 22px;
+  transition: box-shadow 0.4s, border-color 0.4s;
+}
+
+.foundra-landing .step:hover,
+.foundra-landing .step.open {
+  border-color: #0d0d14;
+  box-shadow: 0 18px 40px #0d0d1414;
+}
+
+.foundra-landing .seq .step + .step::before {
+  content: "";
+  position: absolute;
+  left: 45px;
+  top: -31px;
+  height: 30px;
+  border-left: 2px solid #c9ccda;
+}
+
+.foundra-landing .step button {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 26px;
+  cursor: pointer;
+}
+
+.foundra-landing .step button:focus-visible {
+  outline: 3px solid #7b5cff;
+  border-radius: 22px;
+}
+
+.foundra-landing .step .num {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  border-radius: 50%;
+  background: #0d0d14;
+  color: #fff;
+  font-size: 15px;
+}
+
+.foundra-landing .t {
+  flex: 1 1 240px;
+  color: #555b6e;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.foundra-landing .t b {
+  display: block;
+  color: #12131a;
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.foundra-landing .time {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.foundra-landing .time small {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: #555b6e;
+  margin-top: 2px;
+}
+
+.foundra-landing .seq .time {
+  text-align: right;
+}
+
+.foundra-landing .more {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.5s var(--fl-ease), visibility 0.5s;
+}
+
+.foundra-landing .more > div {
+  overflow: hidden;
+}
+
+.foundra-landing .more p,
+.foundra-landing .more ul {
+  margin: 0 24px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #444a5c;
+}
+
+.foundra-landing .more p {
+  border-top: 1px solid #e3e5ee;
+  padding-top: 18px;
+}
+
+.foundra-landing .more ul {
+  padding: 14px 0 24px 20px;
+  list-style: disc;
+}
+
+.foundra-landing .more li + li {
+  margin-top: 6px;
+}
+
+.foundra-landing .step.open .more {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .foundra-landing .step:hover .more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+.foundra-landing .fork {
+  text-align: center;
+  margin: 38px 0 20px;
+  padding-top: 26px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: linear-gradient(#c9ccda, #c9ccda) top / 2px 18px no-repeat;
+}
+
+.foundra-landing .par {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.foundra-landing .par .step button {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.foundra-landing .par .t {
+  flex: none;
+}
+
+.foundra-landing .par .time {
+  border-top: 1px solid #e3e5ee;
+  padding-top: 14px;
+}
+
+.foundra-landing .after {
+  margin: 36px 0 24px;
+}
+
+.foundra-landing .flow > .btn {
+  background: #0d0d14;
+  color: #fff;
+}
+
+/* Floating Bar & Sliding Menu */
+.foundra-landing .bar {
+  position: fixed;
+  z-index: 30;
+  top: 12px;
+  left: 4vw;
+  right: 4vw;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--fl-ink);
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.foundra-landing .bar.on-light {
+  background: rgba(255, 255, 255, 0.45);
+  border-color: rgba(18, 19, 26, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  color: #12131a;
+}
+
+.foundra-landing .bar .logo {
+  margin-right: auto;
+  font-size: 1.3rem;
+}
+
+.foundra-landing .clock {
+  font-size: 12px;
+  color: var(--fl-mute);
+  line-height: 1.3;
+  margin-right: 18px;
+}
+
+.foundra-landing .bar.on-light .clock {
+  color: #555b6e;
+}
+
+.foundra-landing .clock b {
+  display: block;
+  color: inherit;
+  font-size: 14px;
+}
+
+.foundra-landing .services-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: 500 15px/1.6 "DM Sans", sans-serif;
+  padding: 8px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  opacity: 0.92;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.foundra-landing .services-trigger:hover,
+.foundra-landing .services-trigger.is-open {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.foundra-landing .bar.on-light .services-trigger:hover,
+.foundra-landing .bar.on-light .services-trigger.is-open {
+  background: rgba(18, 19, 26, 0.07);
+}
+
+.foundra-landing .services-trigger:focus-visible {
+  outline: 3px solid #8fb8ff;
+  outline-offset: 2px;
+}
+
+.foundra-landing .services-chevron {
+  transition: transform 0.28s var(--fl-ease);
+}
+
+.foundra-landing .services-trigger.is-open .services-chevron {
+  transform: rotate(180deg);
+}
+
+.foundra-landing .signin-link {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: 500 15px/1.6 "DM Sans", sans-serif;
+  padding: 8px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  opacity: 0.88;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.foundra-landing .signin-link:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.foundra-landing .bar.on-light .signin-link:hover {
+  background: rgba(18, 19, 26, 0.06);
+}
+
+.foundra-landing .burger,
+.foundra-landing .bar .btn {
+  font: 700 15px/1.6 "DM Sans", sans-serif;
+  padding: 11px 24px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.foundra-landing .bar.on-light .btn {
+  background: #0d0d14;
+  color: #ffffff;
+}
+
+.foundra-landing .burger {
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+.foundra-landing .bar.on-light .burger {
+  background: rgba(18, 19, 26, 0.06);
+  border-color: rgba(18, 19, 26, 0.14);
+}
+
+.foundra-landing .shade {
+  position: fixed;
+  inset: 0;
+  z-index: 28;
+  background: #02060fb0;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.45s;
+}
+
+/* Standalone Two-Column Lavender Services Mega Menu */
+.foundra-landing .mega-menu {
+  position: fixed;
+  z-index: 29;
+  top: 88px;
+  right: 4vw;
+  width: min(640px, 92vw);
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+  border-radius: 26px;
+  padding: 26px 32px 24px;
+  color: #12131a;
+  background:
+    radial-gradient(48% 72% at 48% 54%, rgba(214, 168, 255, 0.46) 0%, rgba(236, 210, 255, 0.26) 44%, rgba(246, 245, 250, 0) 78%),
+    #f5f4f8;
+  box-shadow:
+    0 32px 80px -20px rgba(5, 8, 20, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.985);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.28s var(--fl-ease),
+    transform 0.34s var(--fl-ease),
+    visibility 0.28s;
+}
+
+.foundra-landing .mega-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.foundra-landing .menu {
+  position: fixed;
+  z-index: 29;
+  top: 88px;
+  right: 4vw;
+  width: min(440px, 92vw);
+  max-height: calc(100dvh - 104px);
+  overflow-y: auto;
+  background: #f4f5f9;
+  color: #12131a;
+  border-radius: 28px;
+  padding: 22px 30px;
+  clip-path: inset(0 0 100% 60% round 28px);
+  visibility: hidden;
+  transition:
+    width 0.42s var(--fl-ease),
+    border-radius 0.35s var(--fl-ease),
+    padding 0.35s var(--fl-ease),
+    clip-path 0.65s var(--fl-ease),
+    visibility 0.65s,
+    background 0.35s ease;
+}
+
+.foundra-landing .menu.deep-wide {
+  width: min(640px, 92vw);
+  border-radius: 26px;
+  padding: 22px 32px 24px;
+  background:
+    radial-gradient(48% 72% at 48% 54%, rgba(214, 168, 255, 0.46) 0%, rgba(236, 210, 255, 0.26) 44%, rgba(246, 245, 250, 0) 78%),
+    #f5f4f8;
+  box-shadow:
+    0 32px 80px -20px rgba(5, 8, 20, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.foundra-landing.menu-open .shade {
+  opacity: 1;
+  visibility: visible;
+}
+
+.foundra-landing .menu.is-open {
+  clip-path: inset(0 round 28px);
+  visibility: visible;
+}
+
+.foundra-landing .menu.is-open.deep-wide {
+  clip-path: inset(0 round 26px);
+}
+
+.foundra-landing .views {
+  display: grid;
+  overflow: hidden;
+}
+
+.foundra-landing .view {
+  grid-area: 1 / 1;
+  transition: transform 0.5s var(--fl-ease), visibility 0.5s;
+}
+
+.foundra-landing .view.sub {
+  transform: translateX(105%);
+  visibility: hidden;
+}
+
+.foundra-landing .menu.deep .view.root {
+  transform: translateX(-105%);
+  visibility: hidden;
+}
+
+.foundra-landing .menu.deep .view.sub {
+  transform: none;
+  visibility: visible;
+}
+
+/* Original narrow drawer rows (Home / Services / Company / Sign in / Company submenu) */
+.foundra-landing .view.root a,
+.foundra-landing .view.root button,
+.foundra-landing .view.sub:not(.is-services) a,
+.foundra-landing .view.sub:not(.is-services) button {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  padding: 8px 0;
+  border-bottom: 1px solid #d8dbe6;
+  transition: padding 0.35s var(--fl-ease);
+}
+
+.foundra-landing .view.sub:not(.is-services) a {
+  font-size: 1.25rem;
+}
+
+.foundra-landing .view.sub:not(.is-services) .back {
+  font-size: 0.95rem;
+  color: #555b6e;
+}
+
+.foundra-landing .view.root a:hover,
+.foundra-landing .view.root button:hover,
+.foundra-landing .view.sub:not(.is-services) a:hover,
+.foundra-landing .view.sub:not(.is-services) button:hover {
+  padding-left: 12px;
+}
+
+.foundra-landing .view a:focus-visible,
+.foundra-landing .view button:focus-visible,
+.foundra-landing .mega-link:focus-visible,
+.foundra-landing .mega-back:focus-visible,
+.foundra-landing .mega-all:focus-visible {
+  outline: 2px solid #7b5cff;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.foundra-landing .view i {
+  font-style: normal;
+}
+
+.foundra-landing .menu > p {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #555b6e;
+}
+
+/* Two-Column Lavender Services Mega-Menu Inner Layout */
+.foundra-landing .mega-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.foundra-landing .mega-back {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #555b6e;
+  padding: 2px 0 14px;
+  border-bottom: 1px solid rgba(18, 22, 34, 0.08);
+  margin-bottom: 14px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.foundra-landing .mega-back:hover {
+  color: #12131a;
+  transform: translateX(-2px);
+}
+
+.foundra-landing .mega-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 28px;
+  padding: 4px 0 18px;
+}
+
+.foundra-landing .mega-heading {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #7c8194;
+  letter-spacing: 0.01em;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(18, 22, 34, 0.07);
+  margin-bottom: 8px;
+}
+
+.foundra-landing .mega-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.foundra-landing .mega-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  margin-inline: -10px;
+  border-radius: 10px;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #12131a;
+  transition: background 0.2s ease, transform 0.24s var(--fl-ease), color 0.2s;
+}
+
+.foundra-landing .mega-link:hover {
+  background: rgba(255, 255, 255, 0.68);
+  transform: translateX(4px);
+}
+
+.foundra-landing .mega-label {
+  min-width: 0;
+}
+
+.foundra-landing .mega-price {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #6d28d9;
+  white-space: nowrap;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.24s var(--fl-ease);
+}
+
+.foundra-landing .mega-link:hover .mega-price,
+.foundra-landing .mega-link:focus-visible .mega-price {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.foundra-landing .mega-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(18, 22, 34, 0.08);
+}
+
+.foundra-landing .mega-count {
+  font-size: 13px;
+  color: #7c8194;
+}
+
+.foundra-landing .mega-all {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #12131a;
+  white-space: nowrap;
+  transition: transform 0.2s var(--fl-ease), color 0.2s;
+}
+
+.foundra-landing .mega-all:hover {
+  color: #6d28d9;
+  transform: translateX(2px);
+}
+
+.foundra-landing .mega-tagline {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #7c8194;
+}
+
+/* IT Services section inside All Services view */
+.foundra-landing .svc-it {
+  padding-top: 40px;
+}
+
+.foundra-landing .svc-it .lead {
+  color: var(--fl-mute);
+  margin: -1.5rem 0 2.5rem;
+}
+
+.foundra-landing .svc-it .tools li {
+  align-items: center;
+}
+
+/* Detailed Service Pages */
+.foundra-landing header.svc {
+  max-width: none;
+  padding: 170px 6vw 60px;
+  color: #12131a;
+  border-radius: 0 0 40px 40px;
+}
+
+.foundra-landing .svc h1 {
+  max-width: 14ch;
+}
+
+.foundra-landing .svc h1 span {
+  display: inline-block;
+  margin-right: 0.24em;
+  animation: fl-rise 1s var(--fl-ease) both;
+  animation-delay: calc(var(--w) * 90ms);
+}
+
+.foundra-landing header.svc .lead {
+  color: #454a5c;
+  margin: 28px 0;
+}
+
+.foundra-landing header.svc .btn {
+  background: #0d0d14;
+  color: #fff;
+}
+
+.foundra-landing .price {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.foundra-landing .svc dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 60px;
+  margin-top: 60px;
+  border-top: 1px solid #12131a33;
+  padding-top: 22px;
+}
+
+.foundra-landing .svc dt {
+  font-size: 14px;
+  color: #454a5c;
+}
+
+.foundra-landing .svc dd {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.foundra-landing .row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px 6vw;
+  padding-block: 70px;
+  border-bottom: 1px solid #ffffff22;
+}
+
+.foundra-landing .row h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  margin: 0;
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+
+.foundra-landing .row ul,
+.foundra-landing .row ol {
+  list-style: none;
+  padding: 0;
+}
+
+.foundra-landing .row ul li {
+  padding: 18px 0;
+  border-top: 1px solid #ffffff22;
+  font-size: 1.3rem;
+}
+
+.foundra-landing .row ul li h3 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.foundra-landing .row ul li p {
+  color: var(--fl-mute);
+  font-size: 1.05rem;
+}
+
+.foundra-landing .big {
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  line-height: 1.45;
+}
+
+.foundra-landing .row ol {
+  counter-reset: n;
+}
+
+.foundra-landing .row ol li {
+  counter-increment: n;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  column-gap: 12px;
+  padding: 26px 0;
+  border-top: 1px solid #ffffff22;
+}
+
+.foundra-landing .row ol li::before {
+  content: counter(n);
+  grid-row: span 2;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.foundra-landing .row ol h3 {
+  font-size: 1.35rem;
+  margin-bottom: 4px;
+}
+
+.foundra-landing .row ol p {
+  color: var(--fl-mute);
+}
+
+.foundra-landing .hover-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 16px;
+  border-top: 1px solid #ffffff33;
+  font-size: clamp(1.3rem, 3vw, 2.4rem);
+  background-size: 0 100%;
+  background-repeat: no-repeat;
+  transition: color 0.3s, padding 0.35s var(--fl-ease), background-size 0.35s var(--fl-ease);
+}
+
+.foundra-landing .hover-list a:hover,
+.foundra-landing .hover-list a:focus-visible {
+  color: #12131a;
+  background-size: 100% 100%;
+  padding-left: 30px;
+}
+
+.foundra-landing .hover-list small {
+  font-size: 1rem;
+  opacity: 0.7;
+  text-align: right;
+}
+
+.foundra-landing .svc-all {
+  padding-top: 170px;
+}
+
+.foundra-landing .svc-all .lead {
+  color: var(--fl-mute);
+  margin: 24px 0 40px;
+}
+
+.foundra-landing .reveal {
+  opacity: 0;
+  translate: 0 40px;
+  transition: opacity 0.8s, translate 0.8s var(--fl-ease);
+}
+
+.foundra-landing .reveal.in {
+  opacity: 1;
+  translate: 0;
+}
+
+/* Responsive */
+@media (min-width: 901px) {
+  .foundra-landing .par .t {
+    min-height: 108px;
+  }
+  .foundra-landing .par .time {
+    min-height: 80px;
+  }
+}
+
+@media (max-width: 900px) {
+  .foundra-landing .par {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .foundra-landing .panel aside {
+    display: none;
+  }
+  .foundra-landing .card {
+    flex-direction: column;
+    align-items: flex-start;
+    top: calc(84px + var(--i) * 14px);
+    min-height: 430px;
+    margin-bottom: 8vh;
+    padding: 26px;
+  }
+  .foundra-landing .card strong {
+    font-size: 3.2rem;
+    text-align: left;
+  }
+  .foundra-landing .tiles i {
+    height: 90px;
+    font-size: 13px;
+  }
+  .foundra-landing .chip.one {
+    left: 0;
+  }
+  .foundra-landing .chip.two {
+    right: 0;
+  }
+  .foundra-landing .split,
+  .foundra-landing .banks {
+    grid-template-columns: 1fr;
+  }
+  .foundra-landing .hero {
+    background:
+      radial-gradient(95% 50% at 50% 0%, rgba(59, 130, 246, 0.38) 0%, rgba(30, 58, 138, 0.16) 48%, transparent 78%),
+      radial-gradient(75% 42% at 10% 78%, rgba(255, 139, 61, 0.22) 0%, transparent 70%),
+      radial-gradient(70% 44% at 92% 62%, rgba(56, 189, 248, 0.2) 0%, transparent 72%),
+      linear-gradient(180deg, #050811 0%, #0a1428 52%, #070d19 100%);
+  }
+  .foundra-landing .orb {
+    display: none;
+  }
+  .foundra-landing #path {
+    padding-inline: 3vw;
+  }
+  .foundra-landing .seq .t {
+    flex: 1 1 0;
+  }
+  .foundra-landing .seq .time {
+    text-align: left;
+    width: 100%;
+    padding-left: 58px;
+  }
+  .foundra-landing .clock,
+  .foundra-landing .services-trigger,
+  .foundra-landing .bar .btn,
+  .foundra-landing .signin-link {
+    display: none;
+  }
+  .foundra-landing .row {
+    grid-template-columns: 1fr;
+  }
+  .foundra-landing .row h2 {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .foundra-landing .mega-menu,
+  .foundra-landing .menu.deep-wide {
+    padding: 20px 22px;
+  }
+  .foundra-landing .mega-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .foundra-landing .mega-link {
+    font-size: 15px;
+    padding: 6px 8px;
+    margin-inline: -8px;
+  }
+  .foundra-landing .mega-price {
+    opacity: 0.72;
+    transform: none;
+    font-size: 12px;
+  }
+}
+
+/* Full-bleed White Pinned Scroll-Swipe Card Deck below Hero */
+.foundra-landing .deck-scroll-track {
+  position: relative;
+  width: 100%;
+  height: 360vh;
+  margin: 0;
+  background: transparent;
+}
+
+.foundra-landing section.deck-showcase {
+  position: sticky;
+  top: 0;
+  max-width: none;
+  width: 100%;
+  height: 100dvh;
+  min-height: 620px;
+  margin: 0;
+  padding: 96px 0 60px;
+  background: #ffffff;
+  color: #12131a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  perspective: 1600px;
+  border-radius: var(--deck-radius, 0px) var(--deck-radius, 0px) 0 0;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.34);
+  will-change: border-radius;
+}
+
+.foundra-landing .deck-bg-marquee {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  padding-bottom: 52px;
+}
+
+.foundra-landing .deck-bg-row {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.foundra-landing .deck-bg-parallax {
+  will-change: transform;
+}
+
+.foundra-landing .deck-bg-track {
+  display: flex;
+  width: max-content;
+  font-size: clamp(3.6rem, 8.6vw, 7.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: rgba(18, 22, 34, 0.085);
+  animation: fl-scroll 38s linear infinite;
+}
+
+.foundra-landing .deck-bg-row.is-reverse .deck-bg-track {
+  animation-direction: reverse;
+  animation-duration: 44s;
+}
+
+.foundra-landing .deck-stage {
+  position: relative;
+  z-index: 2;
+  width: min(520px, 88vw);
+  height: 318px;
+  margin: 12px auto 48px;
+  touch-action: pan-y;
+  transform-style: preserve-3d;
+  transform:
+    translate3d(0, var(--deck-y, 0px), 0)
+    scale(var(--deck-scale, 1))
+    rotateX(calc(var(--deck-rx, 0deg) + var(--deck-my, 0deg)))
+    rotateY(calc(var(--deck-ry, 0deg) + var(--deck-mx, 0deg)));
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.foundra-landing .deck-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 22px;
+  padding: 32px 34px 26px;
+  background: #060c14;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 32px 68px -18px rgba(5, 11, 24, 0.36),
+    0 12px 28px -10px rgba(5, 11, 24, 0.22);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition:
+    transform 0.55s var(--fl-ease),
+    opacity 0.45s var(--fl-ease),
+    box-shadow 0.55s var(--fl-ease),
+    background-color 0.45s var(--fl-ease);
+  will-change: transform, opacity;
+}
+
+/* Disable CSS transition when GSAP scrubs transforms frame-by-frame */
+.foundra-landing section.deck-showcase.is-scroll-deck .deck-card {
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.foundra-landing section.deck-showcase.is-scroll-deck .deck-card.is-front {
+  cursor: grab;
+}
+
+.foundra-landing section.deck-showcase.is-scroll-deck .deck-card.is-front:active {
+  cursor: grabbing;
+}
+
+.foundra-landing .deck-card.pos-0 {
+  z-index: 4;
+  opacity: 1;
+  background: #060c14;
+  transform: translate3d(0, 0, 24px) rotate(-1.8deg) scale(1);
+  box-shadow:
+    0 34px 70px -18px rgba(5, 11, 24, 0.38),
+    0 14px 32px -10px rgba(5, 11, 24, 0.24);
+}
+
+.foundra-landing .deck-card.pos-1 {
+  z-index: 3;
+  opacity: 0.94;
+  background: #1a2230;
+  cursor: pointer;
+  transform:
+    translate3d(
+      calc(16px * var(--deck-spread, 1)),
+      calc(20px * var(--deck-spread, 1)),
+      -26px
+    )
+    rotate(calc(2.2deg * var(--deck-spread, 1)))
+    scale(0.985);
+  box-shadow: 0 22px 46px -16px rgba(5, 11, 24, 0.24);
+}
+
+.foundra-landing .deck-card.pos-2 {
+  z-index: 2;
+  opacity: 0.72;
+  background: #232c3d;
+  cursor: pointer;
+  transform:
+    translate3d(
+      calc(-14px * var(--deck-spread, 1)),
+      calc(26px * var(--deck-spread, 1)),
+      -64px
+    )
+    rotate(calc(-3.8deg * var(--deck-spread, 1)))
+    scale(0.96);
+  box-shadow: 0 18px 36px -16px rgba(5, 11, 24, 0.16);
+}
+
+.foundra-landing .deck-card.pos-3 {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-26px, 34px, -96px) rotate(-5.5deg) scale(0.93);
+}
+
+.foundra-landing .deck-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.foundra-landing .deck-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.foundra-landing .deck-card-price {
+  color: #ff8b3d;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.foundra-landing .deck-card-body {
+  margin: auto 0;
+  padding-top: 14px;
+}
+
+.foundra-landing .deck-card-body h3 {
+  color: #ffffff;
+  font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+}
+
+.foundra-landing .deck-card-body p {
+  color: #a6b0c3;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 40ch;
+}
+
+.foundra-landing .deck-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.foundra-landing .deck-card-timing {
+  color: #8c97ab;
+  font-size: 13.5px;
+}
+
+.foundra-landing .deck-card-cta {
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: transform 0.25s var(--fl-ease), opacity 0.25s;
+}
+
+.foundra-landing .deck-card-cta:hover {
+  transform: translateX(3px);
+  opacity: 0.9;
+}
+
+.foundra-landing .deck-controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.foundra-landing .deck-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.foundra-landing .deck-progress {
+  width: 148px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(18, 22, 34, 0.1);
+  overflow: hidden;
+}
+
+.foundra-landing .deck-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #060c14;
+  transform-origin: left center;
+  transform: scaleX(0.25);
+  will-change: transform;
+}
+
+.foundra-landing .deck-scroll-hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  letter-spacing: 0.01em;
+}
+
+.foundra-landing .deck-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e6ee;
+  color: #12131a;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.25s var(--fl-ease), box-shadow 0.25s, opacity 0.2s;
+}
+
+.foundra-landing .deck-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+.foundra-landing .deck-arrow:not(:disabled):hover {
+  border-color: #12131a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(5, 11, 24, 0.08);
+}
+
+.foundra-landing .deck-arrow:focus-visible {
+  outline: 3px solid #7b5cff;
+  outline-offset: 2px;
+}
+
+.foundra-landing .deck-counter {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5563;
+  font-variant-numeric: tabular-nums;
+  min-width: 54px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .foundra-landing .deck-scroll-track {
+    height: 310vh;
+  }
+  .foundra-landing section.deck-showcase {
+    padding: 80px 0 48px;
+    min-height: 540px;
+  }
+  .foundra-landing .deck-stage {
+    height: 330px;
+    margin-bottom: 36px;
+  }
+  .foundra-landing .deck-card {
+    padding: 24px 22px 22px;
+  }
+  .foundra-landing .deck-card-price {
+    font-size: 16px;
+  }
+  .foundra-landing .deck-bg-track {
+    font-size: clamp(2.8rem, 11vw, 4.4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foundra-landing .deck-scroll-track {
+    height: auto !important;
+  }
+  .foundra-landing section.deck-showcase {
+    position: relative !important;
+    height: auto !important;
+    padding: 96px 0 72px !important;
+  }
+  .foundra-landing .deck-scroll-hint {
+    display: none;
+  }
+  .foundra-landing *,
+  .foundra-landing *::before,
+  .foundra-landing *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .foundra-landing .reveal {
+    opacity: 1 !important;
+    translate: 0 !important;
+  }
+}
+
