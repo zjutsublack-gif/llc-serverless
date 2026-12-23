@@ -276,18 +276,63 @@ export const HOME_TOOLS = [
   { name: 'Trademark', desc: 'Look after your brand.' },
 ];
 
-export const HOME_FAQS = [
+export type FaqCategory = 'Business' | 'IT Services';
+
+export interface HomeFaqItem {
+  id: string;
+  category: FaqCategory;
+  q: string;
+  a: string;
+}
+
+export const HOME_FAQS: HomeFaqItem[] = [
   {
-    q: 'Do I need to live in the US?',
-    a: 'Non-residents can form a US LLC or C-Corp. Banks set their own rules for opening accounts.',
+    id: 'faq-live-us',
+    category: 'Business',
+    q: 'Do I need to live in the US to form a company?',
+    a: 'No. Non-residents can form a US LLC or C-Corp entirely remotely without visiting the US or holding an SSN. Banking approval depends on each bank’s own compliance review and your country of residence.',
   },
   {
-    q: 'What is an EIN?',
-    a: 'A tax ID the IRS gives to a business.',
+    id: 'faq-ein',
+    category: 'Business',
+    q: 'What is an EIN and how long does it take?',
+    a: 'An Employer Identification Number (EIN) is the federal tax ID issued by the IRS to your company. We prepare Form SS-4 and coordinate filing; once processed, you receive your official CP 575 confirmation letter inside your document vault.',
   },
   {
-    q: 'Do I need an ITIN?',
-    a: 'It is for people who need a US tax ID but can’t get a Social Security number. Not every founder needs one.',
+    id: 'faq-itin',
+    category: 'Business',
+    q: 'Do I need an ITIN before opening a bank account?',
+    a: 'No. Most founders can apply for a US business bank account using their EIN, formation documents, and passport. An ITIN is only needed if your personal tax situation requires an individual US taxpayer ID.',
+  },
+  {
+    id: 'faq-state',
+    category: 'Business',
+    q: 'Which state should I pick for my LLC or C-Corp?',
+    a: 'Wyoming and New Mexico are popular for low ongoing fees and simple annual maintenance. Delaware is the standard choice for startups planning to raise venture capital or issue equity to investors.',
+  },
+  {
+    id: 'faq-it-alongside',
+    category: 'IT Services',
+    q: 'Can Foundra build our website or software alongside formation?',
+    a: 'Yes. Our engineering team works in parallel with your company setup to design and ship marketing sites, web apps, mobile products, and internal automation so your launch assets are ready when your bank account opens.',
+  },
+  {
+    id: 'faq-it-pricing',
+    category: 'IT Services',
+    q: 'How is pricing handled for IT Services?',
+    a: 'Every IT engagement is scoped individually based on deliverables, timeline, and technical complexity. After a short discovery brief, you receive a transparent fixed-scope or monthly retainer proposal with no hidden fees.',
+  },
+  {
+    id: 'faq-it-ownership',
+    category: 'IT Services',
+    q: 'Do we own the source code and cloud accounts?',
+    a: 'Yes, 100%. All repositories, cloud infrastructure, domains, design files, and third-party accounts are provisioned under your company’s name and transferred directly to your team upon completion.',
+  },
+  {
+    id: 'faq-it-maintenance',
+    category: 'IT Services',
+    q: 'Do you offer ongoing maintenance after launch?',
+    a: 'Yes. We provide optional ongoing support plans covering bug fixes, security updates, uptime monitoring, performance tuning, and iterative feature development as your business grows.',
   },
 ];
 
