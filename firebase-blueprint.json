@@ -1,0 +1,355 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Tenant user profile, status, and referral tracking record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "accountStatus": { "type": "string", "enum": ["Active", "Deactivated"] },
+        "referralCode": { "type": "string", "maxLength": 32 },
+        "referralCount": { "type": "number" },
+        "referralCredits": { "type": "number" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "taxRemindersEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "fullName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "US LLC or C-Corp formation application and active company record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "altName": { "type": "string", "maxLength": 140 },
+        "suffix": { "type": "string", "enum": ["LLC", "L.L.C.", "Inc.", "Corp."] },
+        "entityType": { "type": "string", "enum": ["LLC", "C-Corp"] },
+        "state": { "type": "string", "maxLength": 60 },
+        "industry": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "planId": { "type": "string", "maxLength": 60 },
+        "memberCount": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Application Received",
+            "Name Check",
+            "State Filing Submitted",
+            "Articles Approved",
+            "EIN Assigned",
+            "Formation Complete"
+          ]
+        },
+        "ein": { "type": "string", "maxLength": 30 },
+        "formationDate": { "type": "string", "maxLength": 40 },
+        "promoCode": { "type": "string", "maxLength": 40 },
+        "stateFee": { "type": "number" },
+        "registeredAgentFee": { "type": "number" },
+        "serviceFee": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "totalFee": { "type": "number" },
+        "registeredAgentAddress": { "type": ["string", "null"], "maxLength": 300 },
+        "virtualAddress": { "type": ["string", "null"], "maxLength": 300 },
+        "registeredAgentDetails": { "type": ["object", "null"] },
+        "virtualAddressDetails": { "type": ["object", "null"] },
+        "founderName": { "type": "string", "maxLength": 120 },
+        "founderEmail": { "type": "string", "maxLength": 180 },
+        "founderPhone": { "type": "string", "maxLength": 40 },
+        "founderCountry": { "type": "string", "maxLength": 80 },
+        "founderAddress": { "type": "string", "maxLength": 240 },
+        "founderDob": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "companyName", "suffix", "entityType", "state", "planId", "status", "totalFee", "createdAt", "updatedAt"]
+    },
+    "DocumentRecord": {
+      "title": "DocumentRecord",
+      "description": "Official formation or compliance document stored in a user's vault.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "Articles of Organization",
+            "EIN Confirmation Letter (CP 575)",
+            "Operating Agreement",
+            "Certificate of Good Standing",
+            "Bylaws",
+            "Tax Return",
+            "Bank Statement",
+            "Service Deliverable",
+            "Other"
+          ]
+        },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileSize": { "type": "string", "maxLength": 40 },
+        "fileUrl": { "type": "string", "maxLength": 2000 },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "storageMode": { "type": "string", "enum": ["storage", "firestore"] },
+        "hasCloudFile": { "type": "boolean" },
+        "uploadedBy": { "type": "string", "maxLength": 120 },
+        "uploadedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["ownerId", "companyId", "title", "type", "fileName", "uploadedAt", "createdAt"]
+    },
+    "DocumentFile": {
+      "title": "DocumentFile",
+      "description": "Metadata for a cross-device document binary stored in chunked Firestore fallback storage.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "totalChunks": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["ownerId", "companyId", "fileName", "mimeType", "sizeBytes", "totalChunks", "createdAt"]
+    },
+    "DocumentFileChunk": {
+      "title": "DocumentFileChunk",
+      "description": "Immutable base64-encoded binary chunk (up to 450 KB raw) belonging to a DocumentFile.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "index": { "type": "number" },
+        "data": { "type": "string", "minLength": 1, "maxLength": 700000 },
+        "createdAt": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["ownerId", "index", "data", "createdAt"]
+    },
+    "MailItem": {
+      "title": "MailItem",
+      "description": "Mailroom item received at a company's US business address.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "receivedDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Unopened", "Scan Requested", "Scanned", "Forward Requested", "Forwarded"] },
+        "fileSize": { "type": "string", "maxLength": 40 },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "deliverableDocId": { "type": "string", "maxLength": 128 },
+        "deliverableFileName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "companyId", "sender", "subject", "receivedDate", "status", "createdAt", "updatedAt"]
+    },
+    "TaxDeadline": {
+      "title": "TaxDeadline",
+      "description": "Federal or state tax filing obligation and compliance status.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "form": { "type": "string", "maxLength": 80 },
+        "jurisdiction": { "type": "string", "maxLength": 80 },
+        "taxYear": { "type": "string", "maxLength": 20 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["Pending", "In Progress", "Upcoming", "Action Required", "Filed"] },
+        "description": { "type": "string", "maxLength": 600 },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "filingDocId": { "type": "string", "maxLength": 128 },
+        "filingFileName": { "type": "string", "maxLength": 200 },
+        "reminderEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "companyId", "title", "form", "jurisdiction", "dueDate", "status", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Active promotional discount or partner perk.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "partner": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 80 },
+        "discount": { "type": "string", "maxLength": 60 },
+        "code": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "partner", "category", "discount", "code", "active", "createdAt"]
+    },
+    "BookkeepingEntry": {
+      "title": "BookkeepingEntry",
+      "description": "Monthly bookkeeping ledger cycle scoped to a specific company.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "month": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "revenue": { "type": "number" },
+        "expenses": { "type": "number" },
+        "netProfit": { "type": "number" },
+        "pendingItems": { "type": "number" },
+        "status": { "type": "string", "enum": ["Reconciled", "In Review", "Pending"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "deliverableDocId": { "type": "string", "maxLength": 128 },
+        "deliverableFileName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "companyId", "month", "revenue", "expenses", "netProfit", "pendingItems", "status", "createdAt", "updatedAt"]
+    },
+    "TrademarkRequest": {
+      "title": "TrademarkRequest",
+      "description": "Preliminary US trademark search and filing request scoped to a company.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "markName": { "type": "string", "maxLength": 160 },
+        "niceClass": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["Search Requested", "In Review", "Ready to File", "Completed", "Action Required"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "deliverableDocId": { "type": "string", "maxLength": 128 },
+        "deliverableFileName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["ownerId", "companyId", "markName", "niceClass", "status", "createdAt"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Standalone EIN, ITIN, or US Banking application submitted by a founder.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerEmail": { "type": "string", "maxLength": 180 },
+        "companyId": { "type": "string", "maxLength": 128 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "type": { "type": "string", "enum": ["ein", "itin", "banking"] },
+        "status": { "type": "string", "enum": ["Pending", "In Review", "Approved", "Action Required", "Completed"] },
+        "price": { "type": "number" },
+        "bankType": { "type": "string", "enum": ["Physical", "Virtual"] },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "payload": { "type": "object" },
+        "attachmentDocId": { "type": "string", "maxLength": 128 },
+        "attachmentFileName": { "type": "string", "maxLength": 200 },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "deliverableDocId": { "type": "string", "maxLength": 128 },
+        "deliverableFileName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "ownerEmail", "companyName", "type", "status", "price", "createdAt", "updatedAt"]
+    },
+    "CompanyBankAccount": {
+      "title": "CompanyBankAccount",
+      "description": "Company-specific bank login credentials managed by admin and isolated strictly to owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bankId": { "type": "string", "maxLength": 120 },
+        "bankName": { "type": "string", "maxLength": 140 },
+        "bankType": { "type": "string", "enum": ["Physical", "Virtual"] },
+        "loginEmail": { "type": "string", "maxLength": 180 },
+        "loginPassword": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["Active", "Pending Verification", "Under Review", "Suspended", "Closed"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "companyId", "bankName", "bankType", "loginEmail", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Admin-managed formation plans, state fees, EIN/ITIN prices, and US banks catalog.",
+      "type": "object",
+      "properties": {
+        "registeredAgentFee": { "type": "number" },
+        "einServicePrice": { "type": "number" },
+        "einServiceDescription": { "type": "string" },
+        "itinServicePrice": { "type": "number" },
+        "itinServiceDescription": { "type": "string" },
+        "states": { "type": "array" },
+        "plans": { "type": "array" },
+        "banks": { "type": "array" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["registeredAgentFee", "einServicePrice", "itinServicePrice", "states", "plans", "banks", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user profiles isolated to the owner and admins."
+    },
+    "/admins/{userId}": {
+      "schema": "string",
+      "description": "Admin role sentinel documents managed by administrators."
+    },
+    "/companies/{companyId}": {
+      "schema": { "$ref": "#/entities/Company" },
+      "description": "Company formation applications isolated per owner with admin read/write access."
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/DocumentRecord" },
+      "description": "Official formation and compliance documents per tenant company."
+    },
+    "/document_files/{docId}": {
+      "schema": { "$ref": "#/entities/DocumentFile" },
+      "description": "Immutable metadata for cross-device cloud document binaries strictly isolated to owner and admin."
+    },
+    "/document_files/{docId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/DocumentFileChunk" },
+      "description": "Immutable base64 binary chunks strictly isolated to parent DocumentFile owner and admin."
+    },
+    "/mail_items/{mailId}": {
+      "schema": { "$ref": "#/entities/MailItem" },
+      "description": "US business address mailroom items per tenant company."
+    },
+    "/tax_deadlines/{taxId}": {
+      "schema": { "$ref": "#/entities/TaxDeadline" },
+      "description": "Tax filing deadlines per tenant company."
+    },
+    "/bookkeeping_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/BookkeepingEntry" },
+      "description": "Monthly bookkeeping ledger records strictly isolated per tenant company."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Active discounts and partner perks readable by authenticated users."
+    },
+    "/trademark_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/TrademarkRequest" },
+      "description": "Preliminary trademark search requests isolated per owner and company."
+    },
+    "/service_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "EIN, ITIN, and US Banking service applications isolated per owner with full admin access."
+    },
+    "/bank_accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/CompanyBankAccount" },
+      "description": "Company bank account login credentials managed by admin and readable only by the company owner."
+    },
+    "/platform_settings/{docId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Dynamic pricing, plans, states, and banks configuration readable by signed-in users and writable only by admins."
+    }
+  }
+}

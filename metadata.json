@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Foundra — US LLC \u0026 C-Corp Formation",
+  "description": "Register, manage, and scale your US LLC or C-Corp with live state fee calculation, document vault, tax compliance, bookkeeping, and an integrated admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

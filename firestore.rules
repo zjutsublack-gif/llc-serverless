@@ -1,0 +1,550 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'zjutsublack@gmail.com') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'fullName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'fullName', 'email', 'phone', 'country', 'role', 'accountStatus',
+          'referralCode', 'referralCount', 'referralCredits',
+          'twoFactorEnabled', 'taxRemindersEnabled', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 180
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40))
+        && (!('country' in data) || (data.country is string && data.country.size() <= 80))
+        && data.role in ['user', 'admin']
+        && (!('accountStatus' in data) || data.accountStatus in ['Active', 'Deactivated'])
+        && (!('referralCode' in data) || (data.referralCode is string && data.referralCode.size() <= 32))
+        && (!('referralCount' in data) || (data.referralCount is number && data.referralCount >= 0))
+        && (!('referralCredits' in data) || (data.referralCredits is number && data.referralCredits >= 0))
+        && (!('twoFactorEnabled' in data) || data.twoFactorEnabled is bool)
+        && (!('taxRemindersEnabled' in data) || data.taxRemindersEnabled is bool)
+        && data.createdAt is string && data.createdAt.size() <= 60
+        && data.updatedAt is string && data.updatedAt.size() <= 60;
+    }
+
+    function isValidCompany(data) {
+      return data.keys().hasAll(['ownerId', 'companyName', 'suffix', 'entityType', 'state', 'planId', 'status', 'totalFee', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'companyName', 'altName', 'suffix', 'entityType', 'state', 'industry', 'description',
+          'planId', 'memberCount', 'members', 'status', 'ein', 'formationDate', 'promoCode',
+          'stateFee', 'registeredAgentFee', 'serviceFee', 'discountAmount', 'totalFee',
+          'registeredAgentAddress', 'virtualAddress', 'registeredAgentDetails', 'virtualAddressDetails',
+          'founderName', 'founderEmail', 'founderPhone', 'founderCountry', 'founderAddress', 'founderDob',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.companyName is string && data.companyName.size() >= 1 && data.companyName.size() <= 140
+        && (!('altName' in data) || (data.altName is string && data.altName.size() <= 140))
+        && data.suffix in ['LLC', 'L.L.C.', 'Inc.', 'Corp.']
+        && data.entityType in ['LLC', 'C-Corp']
+        && data.state is string && data.state.size() >= 1 && data.state.size() <= 60
+        && (!('industry' in data) || (data.industry is string && data.industry.size() <= 100))
+        && (!('description' in data) || (data.description is string && data.description.size() <= 1000))
+        && data.planId is string && data.planId.size() >= 1 && data.planId.size() <= 60
+        && (!('memberCount' in data) || (data.memberCount is number && data.memberCount >= 1 && data.memberCount <= 25))
+        && (!('members' in data) || (data.members is list && data.members.size() <= 15))
+        && data.status in [
+          'Application Received',
+          'Name Check',
+          'State Filing Submitted',
+          'Articles Approved',
+          'EIN Assigned',
+          'Formation Complete'
+        ]
+        && (!('ein' in data) || (data.ein is string && data.ein.size() <= 30))
+        && (!('formationDate' in data) || (data.formationDate is string && data.formationDate.size() <= 40))
+        && (!('promoCode' in data) || (data.promoCode is string && data.promoCode.size() <= 40))
+        && (!('stateFee' in data) || (data.stateFee is number && data.stateFee >= 0))
+        && (!('registeredAgentFee' in data) || (data.registeredAgentFee is number && data.registeredAgentFee >= 0))
+        && (!('serviceFee' in data) || (data.serviceFee is number && data.serviceFee >= 0))
+        && (!('discountAmount' in data) || (data.discountAmount is number && data.discountAmount >= 0))
+        && data.totalFee is number && data.totalFee >= 0 && data.totalFee <= 50000
+        && (!('registeredAgentAddress' in data) || data.registeredAgentAddress == null || (data.registeredAgentAddress is string && data.registeredAgentAddress.size() <= 300))
+        && (!('virtualAddress' in data) || data.virtualAddress == null || (data.virtualAddress is string && data.virtualAddress.size() <= 300))
+        && (!('registeredAgentDetails' in data) || data.registeredAgentDetails == null || data.registeredAgentDetails is map)
+        && (!('virtualAddressDetails' in data) || data.virtualAddressDetails == null || data.virtualAddressDetails is map)
+        && (!('founderName' in data) || (data.founderName is string && data.founderName.size() <= 120))
+        && (!('founderEmail' in data) || (data.founderEmail is string && data.founderEmail.size() <= 180))
+        && (!('founderPhone' in data) || (data.founderPhone is string && data.founderPhone.size() <= 40))
+        && (!('founderCountry' in data) || (data.founderCountry is string && data.founderCountry.size() <= 80))
+        && (!('founderAddress' in data) || (data.founderAddress is string && data.founderAddress.size() <= 240))
+        && (!('founderDob' in data) || (data.founderDob is string && data.founderDob.size() <= 30))
+        && data.createdAt is string && data.createdAt.size() <= 60
+        && data.updatedAt is string && data.updatedAt.size() <= 60;
+    }
+
+    function isValidDocument(data) {
+      return data.keys().hasAll(['ownerId', 'companyId', 'title', 'type', 'fileName', 'uploadedAt', 'createdAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'companyId', 'companyName', 'title', 'type',
+          'fileName', 'fileSize', 'fileUrl', 'storagePath', 'storageMode', 'hasCloudFile',
+          'uploadedBy', 'uploadedAt', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.companyId is string && data.companyId.size() >= 1 && data.companyId.size() <= 128 && data.companyId.matches('^[a-zA-Z0-9_\\-]+$')
+        && (!('companyName' in data) || (data.companyName is string && data.companyName.size() <= 140))
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && data.type in [
+          'Articles of Organization',
+          'EIN Confirmation Letter (CP 575)',
+          'Operating Agreement',
+          'Certificate of Good Standing',
+          'Bylaws',
+          'Tax Return',
+          'Bank Statement',
+          'Service Deliverable',
+          'Other'
+        ]
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
+        && (!('fileSize' in data) || (data.fileSize is string && data.fileSize.size() <= 40))
+        && (!('fileUrl' in data) || (data.fileUrl is string && data.fileUrl.size() <= 2000))
+        && (!('storagePath' in data) || (data.storagePath is string && data.storagePath.size() <= 400))
+        && (!('storageMode' in data) || data.storageMode in ['storage', 'firestore'])
+        && (!('hasCloudFile' in data) || data.hasCloudFile is bool)
+        && (!('uploadedBy' in data) || (data.uploadedBy is string && data.uploadedBy.size() <= 120))
+        && data.uploadedAt is string && data.uploadedAt.size() <= 40
+        && data.createdAt is string && data.createdAt.size() <= 60;
+    }
+
+    function isValidChunkId(id) {
+      return id is string && id.matches('^[0-9]$');
+    }
+
+    function isValidDocumentFile(data) {
+      return data.keys().hasAll(['ownerId', 'companyId', 'fileName', 'mimeType', 'sizeBytes', 'totalChunks', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'companyId', 'fileName', 'mimeType', 'sizeBytes', 'totalChunks', 'createdAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.companyId is string && data.companyId.size() >= 1 && data.companyId.size() <= 128 && data.companyId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
+        && data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 120
+        && data.sizeBytes is number && data.sizeBytes >= 1 && data.sizeBytes <= 4194304
+        && data.totalChunks is number && data.totalChunks >= 1 && data.totalChunks <= 10
+        && data.createdAt is string && data.createdAt.size() <= 60;
+    }
+
+    function isValidDocumentChunk(data) {
+      return data.keys().hasAll(['ownerId', 'index', 'data', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'index', 'data', 'createdAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.index is number && data.index >= 0 && data.index <= 9
+        && data.data is string && data.data.size() >= 1 && data.data.size() <= 700000
+        && data.createdAt is string && data.createdAt.size() <= 60;
+    }
+
+    function isValidMailItem(data) {
+      return data.keys().hasAll(['ownerId', 'companyId', 'sender', 'subject', 'receivedDate', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'companyId', 'sender', 'subject', 'receivedDate', 'status', 'fileSize',
+          'adminNotes', 'deliverableDocId', 'deliverableFileName', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.companyId is string && data.companyId.size() >= 1 && data.companyId.size() <= 128 && data.companyId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.sender is string && data.sender.size() >= 1 && data.sender.size() <= 160
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 200
+        && data.receivedDate is string && data.receivedDate.size() <= 40
+        && data.status in ['Unopened', 'Scan Requested', 'Scanned', 'Forward Requested', 'Forwarded']
+        && (!('fileSize' in data) || (data.fileSize is string && data.fileSize.size() <= 40))
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000))
+        && (!('deliverableDocId' in data) || (data.deliverableDocId is string && data.deliverableDocId.size() <= 128))
+        && (!('deliverableFileName' in data) || (data.deliverableFileName is string && data.deliverableFileName.size() <= 200))
+        && data.createdAt is string && data.createdAt.size() <= 60
+        && data.updatedAt is string && data.updatedAt.size() <= 60;
+    }
+
+    function isValidTaxDeadline(data) {
+      return data.keys().hasAll(['ownerId', 'companyId', 'title', 'form', 'jurisdiction', 'dueDate', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'companyId', 'title', 'form', 'jurisdiction', 'taxYear', 'dueDate', 'status',
+          'description', 'adminNotes', 'filingDocId', 'filingFileName', 'reminderEnabled', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.companyId is string && data.companyId.size() >= 1 && data.companyId.size() <= 128 && data.companyId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.form is string && data.form.size() >= 1 && data.form.size() <= 80
+        && data.jurisdiction is string && data.jurisdiction.size() >= 1 && data.jurisdiction.size() <= 80
+        && (!('taxYear' in data) || (data.taxYear is string && data.taxYear.size() <= 20))
+        && data.dueDate is string && data.dueDate.size() <= 40
+        && data.status in ['Pending', 'In Progress', 'Upcoming', 'Action Required', 'Filed']
+        && (!('description' in data) || (data.description is string && data.description.size() <= 600))
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000))
+        && (!('filingDocId' in data) || (data.filingDocId is string && data.filingDocId.size() <= 128))
+        && (!('filingFileName' in data) || (data.filingFileName is string && data.filingFileName.size() <= 200))
+        && (!('reminderEnabled' in data) || data.reminderEnabled is bool)
+        && data.createdAt is string && data.createdAt.size() <= 60
+        && data.updatedAt is string && data.updatedAt.size() <= 60;
+    }
+
+    function isValidCampaign(data) {
+      return data.keys().hasAll(['title', 'partner', 'category', 'discount', 'code', 'active', 'createdAt'])
+        && data.keys().hasOnly(['title', 'partner', 'category', 'discount', 'code', 'description', 'featured', 'active', 'createdAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.partner is string && data.partner.size() >= 1 && data.partner.size() <= 100
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.discount is string && data.discount.size() >= 1 && data.discount.size() <= 60
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 40
+        && (!('description' in data) || (data.description is string && data.description.size() <= 500))
+        && (!('featured' in data) || data.featured is bool)
+        && data.active is bool
+        && data.createdAt is string && data.createdAt.size() <= 60;
+    }
+
+    function isValidBookkeepingEntry(data) {
+      return data.keys().hasAll(['ownerId', 'companyId', 'month', 'revenue', 'expenses', 'netProfit', 'pendingItems', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'companyId', 'month', 'revenue', 'expenses', 'netProfit', 'pendingItems', 'status',
+          'adminNotes', 'deliverableDocId', 'deliverableFileName', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.companyId is string && data.companyId.size() >= 1 && data.companyId.size() <= 128 && data.companyId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.month is string && data.month.size() >= 1 && data.month.size() <= 60
+        && data.revenue is number && data.revenue >= 0 && data.revenue <= 100000000
+        && data.expenses is number && data.expenses >= 0 && data.expenses <= 100000000
+        && data.netProfit is number && data.netProfit >= -100000000 && data.netProfit <= 100000000
+        && data.pendingItems is number && data.pendingItems >= 0 && data.pendingItems <= 1000
+        && data.status in ['Reconciled', 'In Review', 'Pending']
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000))
+        && (!('deliverableDocId' in data) || (data.deliverableDocId is string && data.deliverableDocId.size() <= 128))
+        && (!('deliverableFileName' in data) || (data.deliverableFileName is string && data.deliverableFileName.size() <= 200))
+        && data.createdAt is string && data.createdAt.size() <= 60
+        && data.updatedAt is string && data.updatedAt.size() <= 60;
+    }
+
+    function isValidTrademarkRequest(data) {
+      return data.keys().hasAll(['ownerId', 'markName', 'niceClass', 'status', 'createdAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'companyId', 'markName', 'niceClass', 'description', 'status',
+          'adminNotes', 'deliverableDocId', 'deliverableFileName', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && (!('companyId' in data) || (data.companyId is string && data.companyId.size() >= 1 && data.companyId.size() <= 128 && data.companyId.matches('^[a-zA-Z0-9_\\-]+$')))
+        && data.markName is string && data.markName.size() >= 1 && data.markName.size() <= 160
+        && data.niceClass is string && data.niceClass.size() >= 1 && data.niceClass.size() <= 120
+        && (!('description' in data) || (data.description is string && data.description.size() <= 800))
+        && data.status in ['Search Requested', 'In Review', 'Ready to File', 'Completed', 'Action Required']
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000))
+        && (!('deliverableDocId' in data) || (data.deliverableDocId is string && data.deliverableDocId.size() <= 128))
+        && (!('deliverableFileName' in data) || (data.deliverableFileName is string && data.deliverableFileName.size() <= 200))
+        && data.createdAt is string && data.createdAt.size() <= 60;
+    }
+
+    function isValidServiceRequest(data) {
+      return data.keys().hasAll(['ownerId', 'ownerEmail', 'companyName', 'type', 'status', 'price', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'ownerEmail', 'companyId', 'companyName', 'type', 'status', 'price',
+          'bankType', 'bankName', 'payload', 'attachmentDocId', 'attachmentFileName',
+          'adminNotes', 'deliverableDocId', 'deliverableFileName', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerEmail is string && data.ownerEmail.size() >= 3 && data.ownerEmail.size() <= 180
+        && (!('companyId' in data) || (data.companyId is string && data.companyId.size() <= 128))
+        && data.companyName is string && data.companyName.size() >= 1 && data.companyName.size() <= 160
+        && data.type in ['ein', 'itin', 'banking']
+        && data.status in ['Pending', 'In Review', 'Approved', 'Action Required', 'Completed']
+        && data.price is number && data.price >= 0 && data.price <= 50000
+        && (!('bankType' in data) || data.bankType in ['Physical', 'Virtual'])
+        && (!('bankName' in data) || (data.bankName is string && data.bankName.size() <= 120))
+        && (!('payload' in data) || data.payload is map)
+        && (!('attachmentDocId' in data) || (data.attachmentDocId is string && data.attachmentDocId.size() <= 128))
+        && (!('attachmentFileName' in data) || (data.attachmentFileName is string && data.attachmentFileName.size() <= 200))
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 1000))
+        && (!('deliverableDocId' in data) || (data.deliverableDocId is string && data.deliverableDocId.size() <= 128))
+        && (!('deliverableFileName' in data) || (data.deliverableFileName is string && data.deliverableFileName.size() <= 200))
+        && data.createdAt is string && data.createdAt.size() <= 60
+        && data.updatedAt is string && data.updatedAt.size() <= 60;
+    }
+
+    function isValidBankAccount(data) {
+      return data.keys().hasAll(['ownerId', 'companyId', 'bankName', 'bankType', 'loginEmail', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'companyId', 'bankId', 'bankName', 'bankType', 'loginEmail', 'loginPassword',
+          'status', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.companyId is string && data.companyId.size() >= 1 && data.companyId.size() <= 128 && data.companyId.matches('^[a-zA-Z0-9_\\-]+$')
+        && (!('bankId' in data) || (data.bankId is string && data.bankId.size() <= 120))
+        && data.bankName is string && data.bankName.size() >= 1 && data.bankName.size() <= 140
+        && data.bankType in ['Physical', 'Virtual']
+        && data.loginEmail is string && data.loginEmail.size() >= 1 && data.loginEmail.size() <= 180
+        && (!('loginPassword' in data) || (data.loginPassword is string && data.loginPassword.size() <= 200))
+        && data.status in ['Active', 'Pending Verification', 'Under Review', 'Suspended', 'Closed']
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000))
+        && data.createdAt is string && data.createdAt.size() <= 60
+        && data.updatedAt is string && data.updatedAt.size() <= 60;
+    }
+
+    function isValidPlatformSettings(data) {
+      return data.keys().hasAll(['registeredAgentFee', 'einServicePrice', 'itinServicePrice', 'states', 'plans', 'banks', 'updatedAt'])
+        && data.registeredAgentFee is number && data.registeredAgentFee >= 0 && data.registeredAgentFee <= 50000
+        && data.einServicePrice is number && data.einServicePrice >= 0 && data.einServicePrice <= 50000
+        && data.itinServicePrice is number && data.itinServicePrice >= 0 && data.itinServicePrice <= 50000
+        && data.states is list && data.states.size() <= 60
+        && data.plans is list && data.plans.size() <= 20
+        && data.banks is list && data.banks.size() <= 50
+        && data.updatedAt is string && data.updatedAt.size() <= 60;
+    }
+
+    function ownsCompany(companyId) {
+      return exists(/databases/$(database)/documents/companies/$(companyId))
+        && get(/databases/$(database)/documents/companies/$(companyId)).data.ownerId == request.auth.uid;
+    }
+
+    // --- Collection Rules ---
+
+    // Health check document used strictly for initial connection probe
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    // Admin role sentinel collection
+    match /admins/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list, create, update, delete: if isAdmin();
+    }
+
+    // Users (PII isolated to owner or admin; admin can create & activate/deactivate any account)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(userId)
+        && isValidUser(incoming())
+        && (
+          isAdmin() || (
+            incoming().uid == request.auth.uid
+            && request.auth.uid == userId
+            && incoming().role == 'user'
+            && (!('accountStatus' in incoming()) || incoming().accountStatus == 'Active')
+          )
+        );
+      allow update: if isSignedIn() && isValidId(userId) && isValidUser(incoming()) && (
+        isAdmin() || (
+          request.auth.uid == userId
+          && incoming().uid == existing().uid
+          && incoming().role == existing().role
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullName', 'phone', 'country', 'twoFactorEnabled', 'taxRemindersEnabled', 'updatedAt'
+          ])
+        )
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Companies
+    match /companies/{companyId} {
+      allow get: if isSignedIn() && isValidId(companyId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(companyId)
+        && isValidCompany(incoming())
+        && (
+          isAdmin() || (
+            incoming().ownerId == request.auth.uid
+            && incoming().status == 'Application Received'
+            && (!('registeredAgentAddress' in incoming()) || incoming().registeredAgentAddress == null)
+            && (!('virtualAddress' in incoming()) || incoming().virtualAddress == null)
+          )
+        );
+      allow update: if isSignedIn() && isValidId(companyId) && isValidCompany(incoming()) && (
+        isAdmin() || (
+          existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().status == existing().status
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'description', 'industry', 'founderPhone', 'founderAddress', 'updatedAt'
+          ])
+        )
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Documents Vault
+    match /documents/{docId} {
+      allow get: if isSignedIn() && isValidId(docId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(docId)
+        && isValidDocument(incoming())
+        && (
+          isAdmin() || (
+            incoming().ownerId == request.auth.uid
+            && incoming().type in ['Bank Statement', 'Other']
+            && (!('companyId' in incoming()) || incoming().companyId == 'pending' || ownsCompany(incoming().companyId))
+          )
+        );
+      allow update: if isAdmin() && isValidId(docId) && isValidDocument(incoming());
+      allow delete: if isAdmin() && isValidId(docId);
+    }
+
+    // Cross-device Document Binary Files (chunked Firestore fallback when Firebase Storage is unavailable)
+    match /document_files/{docId} {
+      allow get: if isSignedIn() && isValidId(docId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if false;
+      allow create: if isSignedIn() && isValidId(docId)
+        && isValidDocumentFile(incoming())
+        && (
+          isAdmin() || (
+            incoming().ownerId == request.auth.uid
+            && (incoming().companyId == 'pending' || ownsCompany(incoming().companyId))
+          )
+        );
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(docId);
+
+      match /chunks/{chunkId} {
+        allow get: if isSignedIn() && isValidId(docId) && isValidChunkId(chunkId) && (
+          isAdmin() || (
+            exists(/databases/$(database)/documents/document_files/$(docId))
+            && get(/databases/$(database)/documents/document_files/$(docId)).data.ownerId == request.auth.uid
+          )
+        );
+        allow list: if false;
+        allow create: if isSignedIn() && isValidId(docId) && isValidChunkId(chunkId)
+          && isValidDocumentChunk(incoming())
+          && (
+            isAdmin() || (
+              incoming().ownerId == request.auth.uid
+              && exists(/databases/$(database)/documents/document_files/$(docId))
+              && get(/databases/$(database)/documents/document_files/$(docId)).data.ownerId == request.auth.uid
+            )
+          );
+        allow update: if false;
+        allow delete: if isAdmin() && isValidId(docId) && isValidChunkId(chunkId);
+      }
+    }
+
+    // Mailroom Items
+    match /mail_items/{mailId} {
+      allow get: if isSignedIn() && isValidId(mailId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isAdmin() && isValidId(mailId) && isValidMailItem(incoming());
+      allow update: if isSignedIn() && isValidId(mailId) && isValidMailItem(incoming()) && (
+        isAdmin() || (
+          existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().status in ['Scan Requested', 'Forward Requested']
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        )
+      );
+      allow delete: if isAdmin() && isValidId(mailId);
+    }
+
+    // Tax Deadlines & Filings
+    match /tax_deadlines/{taxId} {
+      allow get: if isSignedIn() && isValidId(taxId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isAdmin() && isValidId(taxId) && isValidTaxDeadline(incoming());
+      allow update: if isSignedIn() && isValidId(taxId) && isValidTaxDeadline(incoming()) && (
+        isAdmin() || (
+          existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['reminderEnabled', 'updatedAt'])
+        )
+      );
+      allow delete: if isAdmin() && isValidId(taxId);
+    }
+
+    // Bookkeeping Entries
+    match /bookkeeping_entries/{entryId} {
+      allow get: if isSignedIn() && isValidId(entryId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(entryId)
+        && isValidBookkeepingEntry(incoming())
+        && (
+          isAdmin() || (
+            incoming().ownerId == request.auth.uid
+            && ownsCompany(incoming().companyId)
+          )
+        );
+      allow update: if isSignedIn() && isValidId(entryId) && isValidBookkeepingEntry(incoming()) && (
+        isAdmin() || (
+          existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().companyId == existing().companyId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['pendingItems', 'updatedAt'])
+        )
+      );
+      allow delete: if isAdmin() && isValidId(entryId);
+    }
+
+    // Campaigns
+    match /campaigns/{campaignId} {
+      allow get: if isSignedIn() && isValidId(campaignId) && existing().active == true;
+      allow list: if isAdmin() || (isSignedIn() && resource.data.active == true);
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Trademark Requests
+    match /trademark_requests/{requestId} {
+      allow get: if isSignedIn() && isValidId(requestId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(requestId)
+        && isValidTrademarkRequest(incoming())
+        && incoming().ownerId == request.auth.uid
+        && ('companyId' in incoming())
+        && ownsCompany(incoming().companyId)
+        && incoming().status == 'Search Requested';
+      allow update, delete: if isAdmin();
+    }
+
+    // Standalone Service Requests (EIN, ITIN, US Banking)
+    match /service_requests/{requestId} {
+      allow get: if isSignedIn() && isValidId(requestId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if isSignedIn() && isValidId(requestId)
+        && isValidServiceRequest(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'Pending';
+      allow update, delete: if isAdmin();
+    }
+
+    // Company Bank Account Credentials (strictly isolated to owner & admin)
+    match /bank_accounts/{accountId} {
+      allow get: if isSignedIn() && isValidId(accountId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      allow create, update: if isAdmin() && isValidId(accountId) && isValidBankAccount(incoming());
+      allow delete: if isAdmin() && isValidId(accountId);
+    }
+
+    // Platform Settings (plans, state fees, EIN/ITIN prices, banks catalog)
+    match /platform_settings/{docId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isAdmin() && isValidId(docId) && isValidPlatformSettings(incoming());
+      allow delete: if isAdmin() && isValidId(docId);
+    }
+  }
+}
