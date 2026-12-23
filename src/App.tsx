@@ -4,7 +4,6 @@
  */
 
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { Analytics } from '@vercel/analytics/react';
 import { AppProvider, useApp } from './context/AppContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LandingPage } from './components/LandingPage';
@@ -118,7 +117,6 @@ export default function App() {
       <AppProvider>
         <AppShell />
       </AppProvider>
-      <Analytics />
     </ErrorBoundary>
   );
 }
