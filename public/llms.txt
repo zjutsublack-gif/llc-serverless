@@ -1,0 +1,66 @@
+# Foundpier
+
+> Foundpier is a remote US company formation, banking, compliance, and IT engineering platform built for global and US founders.
+
+Foundpier lets non-resident and domestic founders register a US LLC or C-Corp without visiting the United States or holding a Social Security number (SSN), obtain federal tax IDs (EIN and ITIN), apply for US business bank accounts, store corporate documents in one vault, manage ongoing compliance, and build custom software or AI systems in parallel.
+
+## Business Services
+
+- [LLC & C-Corp Formation](https://foundpier.com/#p-formation): Remote formation across supported US states (including Wyoming, New Mexico, and Delaware) with live state fee calculation and official vault delivery. Starting from **$348**.
+- [Registered Agent](https://foundpier.com/#p-registered-agent): Physical street address in your formation state to receive legal and state notices during business hours. **Included with formation**.
+- [EIN & Tax ID](https://foundpier.com/#p-ein): IRS Form SS-4 preparation, filing coordination, and official CP 575 confirmation letter delivery to your document vault. **$99**.
+- [ITIN Application](https://foundpier.com/#p-itin): Form W-7 preparation for eligible international founders who need an individual US tax ID. **$249**.
+- [US Bank Account](https://foundpier.com/#p-bank-account): Guidance and applications for US virtual (fintech/online) and physical business bank accounts using your EIN and formation records. Starting from **$129**. (Approval depends on each bank's compliance review.)
+- [Operating Agreement](https://foundpier.com/#p-operating-agreement): Governance document defining LLC ownership, member responsibilities, and banking readiness. Custom / ask us.
+- [Annual Compliance](https://foundpier.com/#p-annual-compliance): Ongoing tracking for registered agent renewals, state annual reports, franchise taxes, and IRS Form 5472 obligations. Custom / ask us.
+
+## IT Services
+
+Custom-scoped engineering engagements delivered alongside or independently of company formation (100% client code and cloud ownership):
+
+- [Web & App Development](https://foundpier.com/#p-services): Production web apps, customer portals, and mobile products built to scale.
+- [UI/UX & Product Design](https://foundpier.com/#p-services): Design systems, user flows, prototypes, and high-converting marketing sites.
+- [AI & Automation](https://foundpier.com/#p-services): Workflow automation, internal copilots, document parsing, and API integrations.
+- [Cloud & DevOps](https://foundpier.com/#p-services): Infrastructure setup, CI/CD pipelines, monitoring, and cost optimization.
+- [Custom Software](https://foundpier.com/#p-services): Bespoke internal platforms, ERP connectors, and multi-tenant SaaS backends.
+- [Cybersecurity & Support](https://foundpier.com/#p-services): Security audits, access hardening, compliance readiness, and ongoing maintenance.
+
+## Workspace Tools
+
+After launch, founders manage ongoing operations inside one workspace:
+- **Bookkeeping**: Track company books and financial records.
+- **Tax Center**: Prepare and track required tax forms and deadlines.
+- **Mailroom**: Digital management of official business mail.
+- **Documents Vault**: Centralized storage for Articles of Organization/Incorporation, IRS CP 575 letter, Operating Agreement, and bank-ready records.
+- **Trademark**: Brand protection and filing support.
+
+## Typical Launch Timeline
+
+1. **Company Formation** (sequential): Filed with the state; typically a few business days depending on state processing times.
+2. **EIN Application** (sequential): Filed with the IRS after company approval; CP 575 letter delivered to the vault.
+3. **Parallel Track** (once EIN is issued):
+   - **US Business Bank Account**: Remote application using EIN, formation documents, and passport (typically ~1–5 business days after EIN; approval varies by bank).
+   - **ITIN Application** (optional): Typically ~7–11 weeks with the IRS, running in parallel so it does not delay banking.
+   - **BOI Status**: Under FinCEN's final rule, US-formed entities are exempt from BOI reporting; Foundpier confirms status and tracks rule changes.
+
+Overall estimate to a working US bank account is roughly **~3 weeks** (range ~3–8 weeks depending on state, IRS, and bank timelines). This information is general guidance, not legal or tax advice.
+
+## State Selection Guidance
+
+- **Wyoming & New Mexico**: Popular choices for lower annual costs and straightforward ongoing maintenance.
+- **Delaware**: Standard choice for startups planning to raise venture capital or issue equity to investors.
+
+## Frequently Asked Questions
+
+- **Do I need to live in the US to form a company?** No. Non-residents can form a US LLC or C-Corp remotely without US travel or an SSN.
+- **Do I need an ITIN before opening a bank account?** No. Most founders apply using their EIN, formation documents, and passport.
+- **Can Foundpier build our website or software alongside formation?** Yes. IT engineering runs in parallel with entity setup.
+- **How is pricing handled for IT Services?** Scoped transparently per project or monthly retainer with no hidden fees.
+- **Do we own the source code and cloud accounts?** Yes, 100% ownership transferred to your company.
+- **Do you offer ongoing maintenance after launch?** Yes, optional maintenance and support plans are available.
+
+## Links
+
+- Home: https://foundpier.com/
+- All Services: https://foundpier.com/#p-services
+- Sitemap: https://foundpier.com/sitemap.xml

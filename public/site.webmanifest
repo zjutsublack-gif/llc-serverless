@@ -1,0 +1,17 @@
+{
+  "name": "Foundpier — US LLC & C-Corp Formation, Banking & IT",
+  "short_name": "Foundpier",
+  "description": "Form, register, bank, and engineer your US LLC or C-Corp remotely from one workspace.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
