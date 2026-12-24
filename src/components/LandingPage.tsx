@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -20,6 +20,8 @@ import {
 } from '../data/landingContent';
 import { ServiceCardDeck } from './ServiceCardDeck';
 
+const WebAppDevPage = lazy(() => import('../pages/it/WebAppDevPage'));
+
 gsap.registerPlugin(ScrollTrigger);
 
 interface LandingPageProps {
@@ -31,7 +33,11 @@ function parseHash(): { view: LandingViewId; anchor: string } {
   const h = window.location.hash.slice(1);
   if (h.startsWith('p-')) {
     const candidate = h.slice(2) as LandingViewId;
-    if (candidate === 'services' || candidate in SERVICE_PAGES) {
+    if (
+      candidate === 'services' ||
+      candidate === 'web-app-development' ||
+      candidate in SERVICE_PAGES
+    ) {
       return { view: candidate, anchor: '' };
     }
   }
@@ -83,7 +89,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
       const root = rootRef.current;
       if (!root) return;
       const barY = 44; // midpoint of the floating header pill
-      const lightTargets = root.querySelectorAll('.deck-showcase, header.svc');
+      const lightTargets = root.querySelectorAll(
+        '.deck-showcase, header.svc, [data-light-bar="true"]'
+      );
       let isLight = false;
       lightTargets.forEach((el) => {
         const rect = el.getBoundingClientRect();
@@ -152,6 +160,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
       title = 'Business & IT Services — Foundpier';
       desc =
         'Explore Foundpier Business formation, EIN, ITIN, registered agent, banking, and custom IT engineering services.';
+    } else if (activeView === 'web-app-development') {
+      title = 'Web & App Development — Foundpier';
+      desc =
+        'Conversion-focused marketing sites, full-stack SaaS web apps, and mobile products engineered to launch cleanly alongside your US entity. Starting at $1,200.';
     } else if (activeView !== 'index') {
       const page = SERVICE_PAGES[activeView];
       if (page) {
@@ -1549,21 +1561,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
               Dedicated product, AI, and infrastructure engineering alongside your US company.
             </p>
             <ul className="tools">
-              {MEGA_MENU_IT.map((svc) => (
-                <li key={svc.label}>
-                  <div>
-                    <b>{svc.label}</b>
-                    <span>{svc.description}</span>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={() => onOpenAuth('signup')}
-                  >
-                    Inquire
-                  </button>
-                </li>
-              ))}
+              {MEGA_MENU_IT.map((svc) => {
+                const hasPage = svc.view === 'web-app-development';
+                return (
+                  <li key={svc.label}>
+                    <div>
+                      <b>{svc.label}</b>
+                      <span>{svc.description}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn"
+                      onClick={() =>
+                        hasPage ? navigateTo(svc.view) : onOpenAuth('signup')
+                      }
+                    >
+                      {hasPage ? 'Explore page' : 'Inquire'}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </section>
           <footer>
@@ -1580,9 +1597,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
         </div>
       )}
 
-      {/* Individual Service Detail Pages */}
+      {/* Bespoke IT Service Page: Web & App Development */}
+      {activeView === 'web-app-development' && (
+        <Suspense
+          fallback={
+            <div className="wad-loading">
+              <span>Loading Web &amp; App Development…</span>
+            </div>
+          }
+        >
+          <WebAppDevPage
+            onRequestQuote={() => onOpenAuth('signup')}
+            onNavigate={(view, anchor) => navigateTo(view, anchor)}
+          />
+        </Suspense>
+      )}
+
+      {/* Individual Business Service Detail Pages */}
       {activeView !== 'index' &&
         activeView !== 'services' &&
+        activeView !== 'web-app-development' &&
         renderServiceDetail(SERVICE_PAGES[activeView])}
     </div>
   );
