@@ -2418,6 +2418,1349 @@
   }
 }
 
+/* ==========================================================================
+   IT Service Page: Web & App Development (.wad-page)
+   Built on Foundpier's Business Service pastel palette (.lilac, .mint, .peach,
+   .sun) paired with deep obsidian surfaces — zero orange, zero blue.
+   ========================================================================== */
+.foundra-landing .wad-loading {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  color: #a3a7b8;
+  font-size: 15px;
+}
+
+.foundra-landing .wad-page {
+  background: #08090e;
+  color: #f4f5fa;
+}
+
+.foundra-landing .wad-container {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding-inline: 5vw;
+}
+
+.foundra-landing .wad-page section {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.foundra-landing .wad-page .btn:hover {
+  box-shadow: 0 14px 32px -6px rgba(217, 208, 255, 0.42);
+}
+
+.foundra-landing .wad-page .btn:focus-visible,
+.foundra-landing .wad-page button:focus-visible,
+.foundra-landing .wad-page a:focus-visible {
+  outline: 3px solid #d9d0ff;
+  outline-offset: 3px;
+}
+
+/* Shared Dark Glass Card + Crisp Pure-White Pointer Spotlight (matches #faq) */
+.foundra-landing .wad-spotlight {
+  position: relative;
+  overflow: hidden;
+  background: #10121a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.32s ease,
+    background-color 0.28s ease,
+    transform 0.32s var(--fl-ease);
+}
+
+.foundra-landing .wad-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    480px circle at var(--wad-x, 50%) var(--wad-y, 0%),
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.foundra-landing .wad-spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+.foundra-landing .wad-spotlight:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 24px 52px -24px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.foundra-landing .wad-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* 1. Luminous Lilac Pastel Hero Card (exact Business Service card silhouette) */
+.foundra-landing header.wad-hero {
+  position: relative;
+  padding: 152px 5vw 86px;
+  color: #12131a;
+  border-radius: 0 0 42px 42px;
+  overflow: hidden;
+  box-shadow: 0 36px 80px -30px rgba(0, 0, 0, 0.55);
+}
+
+.foundra-landing .wad-hero-inner {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.foundra-landing .wad-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #454a5c;
+  margin-bottom: 18px;
+}
+
+.foundra-landing .wad-hero h1 {
+  font-size: clamp(2.85rem, 5.4vw, 5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  max-width: 11ch;
+  color: #0d0d14;
+  text-wrap: balance;
+}
+
+.foundra-landing .wad-hero h1 span {
+  display: inline-block;
+  margin-right: 0.22em;
+  animation: fl-rise 0.95s var(--fl-ease) both;
+  animation-delay: calc(var(--w) * 85ms);
+}
+
+.foundra-landing .wad-lead {
+  font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+  line-height: 1.62;
+  color: #3f4456;
+  max-width: 48ch;
+  margin: 24px 0 32px;
+}
+
+.foundra-landing .wad-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.foundra-landing .wad-btn-dark {
+  background: #0d0d14;
+  color: #ffffff;
+}
+
+.foundra-landing .wad-btn-dark:hover {
+  background: #1a1b26;
+  box-shadow: 0 18px 34px -10px rgba(13, 13, 20, 0.36);
+}
+
+.foundra-landing .wad-btn-ghost {
+  font-size: 15px;
+  font-weight: 600;
+  color: #12131a;
+  white-space: nowrap;
+  padding: 8px 0;
+  border-bottom: 1.5px solid rgba(18, 19, 26, 0.3);
+  transition: border-color 0.2s ease, transform 0.2s var(--fl-ease);
+}
+
+.foundra-landing .wad-btn-ghost:hover {
+  border-color: #0d0d14;
+  transform: translateY(-1px);
+}
+
+.foundra-landing .wad-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(18, 19, 26, 0.16);
+}
+
+.foundra-landing .wad-metrics dt {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #454a5c;
+  margin-bottom: 4px;
+}
+
+.foundra-landing .wad-metrics dd {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #0d0d14;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Floating Obsidian 3D Interactive Scope Preview Card */
+.foundra-landing .wad-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.foundra-landing .wad-preview-scene {
+  transform-style: preserve-3d;
+  transform:
+    scale(var(--preview-scale, 1))
+    translate3d(0, var(--preview-y, 0px), 0)
+    rotateX(calc(var(--tilt-x, 6deg) + var(--my, 0deg)))
+    rotateY(calc(var(--tilt-y, -6deg) + var(--mx, 0deg)));
+  transition: transform 0.22s var(--fl-ease);
+  will-change: transform;
+}
+
+.foundra-landing .wad-preview {
+  border-radius: 26px;
+  padding: 28px 28px 24px;
+  background: #0d0e15;
+  color: #f4f5fa;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 44px 86px -24px rgba(13, 13, 20, 0.42),
+    0 18px 34px -18px rgba(13, 13, 20, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.foundra-landing .wad-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.foundra-landing .wad-preview-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #a3a7b8;
+}
+
+.foundra-landing .wad-preview-price {
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.foundra-landing .wad-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.foundra-landing .wad-tab {
+  border: 0;
+  background: transparent;
+  color: #b7bac9;
+  font: 500 13px/1.2 "DM Sans", sans-serif;
+  padding: 10px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.foundra-landing .wad-tab:hover {
+  color: #ffffff;
+}
+
+.foundra-landing .wad-tab.is-active {
+  background: linear-gradient(135deg, #d9d0ff, #ffffff 55%, #bdeee4);
+  color: #0d0d14;
+  font-weight: 700;
+}
+
+@keyframes wad-tab-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.foundra-landing .wad-preview-body {
+  animation: wad-tab-fade 0.28s var(--fl-ease);
+}
+
+.foundra-landing .wad-scope-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d9d0ff;
+  margin-bottom: 10px;
+}
+
+.foundra-landing .wad-scope-summary {
+  font-size: 15px;
+  line-height: 1.58;
+  color: #d7dae6;
+  margin-bottom: 20px;
+}
+
+.foundra-landing .wad-deliverables {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.foundra-landing .wad-deliverables li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #f4f5fa;
+}
+
+.foundra-landing .wad-deliverables svg {
+  color: #aef2d6;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.foundra-landing .wad-addon-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.foundra-landing .wad-addon-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #a3a7b8;
+}
+
+.foundra-landing .wad-addon-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.foundra-landing .wad-addon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d7dae6;
+  font: 500 12.5px/1.15 "DM Sans", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--fl-ease);
+}
+
+.foundra-landing .wad-addon-btn small {
+  font-size: 11.5px;
+  color: #a3a7b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.foundra-landing .wad-addon-btn:hover {
+  border-color: rgba(217, 208, 255, 0.55);
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.foundra-landing .wad-addon-btn.is-on {
+  background: linear-gradient(135deg, #d9d0ff, #ffffff 55%, #bdeee4);
+  border-color: transparent;
+  color: #0d0d14;
+  font-weight: 700;
+}
+
+.foundra-landing .wad-addon-btn.is-on small {
+  color: #2b2e3d;
+}
+
+.foundra-landing .wad-phase-strip {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.foundra-landing .wad-phase-bar {
+  border: 0;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  overflow: hidden;
+  color: #12131a;
+  font-family: inherit;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: width 0.35s var(--fl-ease), opacity 0.2s ease, transform 0.2s var(--fl-ease), box-shadow 0.2s ease;
+}
+
+.foundra-landing .wad-phase-bar:hover {
+  opacity: 1;
+}
+
+.foundra-landing .wad-phase-bar.is-selected {
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 2px #0d0e15, 0 0 0 3.5px #ffffff;
+}
+
+.foundra-landing .wad-phase-bar span {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.foundra-landing .wad-phase-detail {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #c5c8d6;
+  min-height: 36px;
+  animation: wad-tab-fade 0.24s var(--fl-ease);
+}
+
+.foundra-landing .wad-preview-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12.5px;
+  color: #a3a7b8;
+}
+
+.foundra-landing .wad-link-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #ffffff;
+  font: 600 13.5px/1.2 "DM Sans", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s var(--fl-ease), color 0.2s;
+}
+
+.foundra-landing .wad-link-btn:hover {
+  color: #bdeee4;
+  transform: translateX(2px);
+}
+
+/* Shared Dark Band Rhythm */
+.foundra-landing .wad-band {
+  position: relative;
+  background: #08090e;
+  color: #f4f5fa;
+}
+
+.foundra-landing .wad-band .wad-container {
+  padding-block: 100px;
+}
+
+/* 2. Parallel Launch Track + Pastel-Accented 4-Column Timeline */
+.foundra-landing .wad-formation-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.foundra-landing .wad-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d9d0ff;
+  margin-bottom: 14px;
+}
+
+.foundra-landing .wad-band h2 {
+  font-size: clamp(2.1rem, 4.1vw, 3.5rem);
+  letter-spacing: -0.032em;
+  line-height: 1.04;
+  margin: 0;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+.foundra-landing .wad-formation-copy {
+  font-size: 17px;
+  line-height: 1.65;
+  color: #b7bac9;
+  max-width: 52ch;
+}
+
+.foundra-landing .wad-timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 44px;
+}
+
+.foundra-landing .wad-timeline-col {
+  border-radius: 22px;
+  padding: 24px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.foundra-landing .wad-timeline-col:hover {
+  transform: translateY(-4px);
+}
+
+.foundra-landing .wad-timeline-strip {
+  height: 6px;
+  width: 44px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.foundra-landing .wad-timeline-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 6px;
+}
+
+.foundra-landing .wad-timeline-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.foundra-landing .wad-timeline-period {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #a3a7b8;
+}
+
+.foundra-landing .wad-timeline-col h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.foundra-landing .wad-timeline-col p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #b7bac9;
+}
+
+/* 3. Our Web Development Services (2x2 Pastel-Capped Showcase Bento) */
+.foundra-landing .wad-services-band {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.foundra-landing .wad-services-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 52px;
+}
+
+.foundra-landing .wad-services-head p {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: #b7bac9;
+  max-width: 52ch;
+}
+
+.foundra-landing .wad-service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.foundra-landing .wad-service-card {
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.foundra-landing .wad-service-card:hover {
+  transform: translateY(-4px);
+}
+
+.foundra-landing .wad-card-cap {
+  padding: 28px 30px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  color: #0d0d14;
+}
+
+.foundra-landing .wad-cap-index {
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.foundra-landing .wad-cap-kicker {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2b2e3d;
+  text-align: right;
+}
+
+.foundra-landing .wad-card-body {
+  flex: 1;
+  padding: 30px 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.foundra-landing .wad-card-body h3 {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.foundra-landing .wad-card-body > p {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #c5c8d6;
+  flex: 1;
+}
+
+.foundra-landing .wad-card-foot {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.foundra-landing .wad-card-highlights {
+  font-size: 13px;
+  color: #a3a7b8;
+}
+
+.foundra-landing .wad-row-action {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  padding: 0 0 4px;
+  font: 600 14.5px/1.2 "DM Sans", sans-serif;
+  color: #ffffff;
+  cursor: pointer;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.3);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--fl-ease);
+}
+
+.foundra-landing .wad-row-action:hover {
+  color: #d9d0ff;
+  border-color: #d9d0ff;
+  transform: translateX(2px);
+}
+
+/* 4. UX & 3D Pastel Wireframe Blueprint Split */
+.foundra-landing .wad-ux-band {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.foundra-landing .wad-ux-grid {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.foundra-landing .wad-wf-stage {
+  perspective: 1400px;
+}
+
+.foundra-landing .wad-wireframe {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.foundra-landing .wad-wf-glow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 36px;
+  opacity: 0.22;
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.foundra-landing .wad-wf-frame {
+  position: relative;
+  z-index: 1;
+  border-radius: 24px;
+  background: #f6f6fa;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  box-shadow: 0 42px 84px -26px rgba(0, 0, 0, 0.65);
+}
+
+.foundra-landing .wad-wf-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 18px;
+  border-bottom: 1px solid rgba(18, 19, 26, 0.08);
+  background: #ffffff;
+}
+
+.foundra-landing .wad-wf-bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d5d7e2;
+}
+
+.foundra-landing .wad-wf-canvas {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.foundra-landing .wad-wf-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.foundra-landing .wad-wf-nav .w-logo {
+  display: block;
+  width: 68px;
+  height: 12px;
+  border-radius: 4px;
+  background: #0d0d14;
+}
+
+.foundra-landing .wad-wf-nav .w-links {
+  display: flex;
+  gap: 10px;
+}
+
+.foundra-landing .wad-wf-nav .w-links i {
+  display: block;
+  width: 34px;
+  height: 8px;
+  border-radius: 4px;
+  background: #d8dae5;
+}
+
+.foundra-landing .wad-wf-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(18, 19, 26, 0.08);
+}
+
+.foundra-landing .wad-wf-hero .w-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.foundra-landing .wad-wf-hero .w-h1 {
+  display: block;
+  height: 14px;
+  width: 88%;
+  border-radius: 4px;
+  background: #0d0d14;
+}
+
+.foundra-landing .wad-wf-hero .w-h2 {
+  display: block;
+  height: 14px;
+  width: 62%;
+  border-radius: 4px;
+  background: #2b2e3d;
+  margin-bottom: 4px;
+}
+
+.foundra-landing .wad-wf-hero .w-p {
+  display: block;
+  height: 7px;
+  width: 96%;
+  border-radius: 4px;
+  background: #dfe1ea;
+}
+
+.foundra-landing .wad-wf-hero .w-p.short {
+  width: 72%;
+}
+
+.foundra-landing .wad-wf-hero .w-cta {
+  margin-top: 8px;
+  width: 86px;
+  height: 24px;
+  border-radius: 999px;
+  background: #0d0d14;
+}
+
+.foundra-landing .wad-wf-hero .w-media {
+  height: 112px;
+  border-radius: 12px;
+  border: 1px solid rgba(18, 19, 26, 0.06);
+}
+
+.foundra-landing .wad-wf-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.foundra-landing .wad-wf-cols div {
+  height: 58px;
+  border-radius: 12px;
+  border: 1px solid rgba(18, 19, 26, 0.06);
+}
+
+.foundra-landing .wad-wf-caption {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #a3a7b8;
+}
+
+.foundra-landing .wad-ux-copy h2 {
+  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0 0 22px;
+  text-wrap: balance;
+}
+
+.foundra-landing .wad-ux-copy > p:not(.wad-kicker) {
+  font-size: 16px;
+  line-height: 1.72;
+  color: #b7bac9;
+  margin-bottom: 30px;
+  max-width: 58ch;
+}
+
+/* 4. Our Technology Partners (Dark Obsidian Showcase Card) */
+.foundra-landing .wad-partners-band {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.foundra-landing .wad-partners-band .wad-container {
+  padding-bottom: 44px;
+}
+
+.foundra-landing .wad-partners-card {
+  border-radius: 32px;
+  padding: 64px 56px;
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 52px;
+  align-items: center;
+  background: #0d0f17;
+}
+
+.foundra-landing .wad-partners-copy h2 {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+.foundra-landing .wad-partners-copy p {
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: #a3a7b8;
+  max-width: 34ch;
+}
+
+.foundra-landing .wad-partners-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 24px;
+  align-items: center;
+}
+
+.foundra-landing .wad-partner-cell {
+  color: #eef0f6;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  opacity: 0.92;
+  transition: opacity 0.2s ease, transform 0.24s var(--fl-ease);
+}
+
+.foundra-landing .wad-partner-cell:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.foundra-landing .wad-partner-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.foundra-landing .wad-partner-word {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.foundra-landing .wad-partner-caps {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.foundra-landing .wad-partner-stacked {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.foundra-landing .wad-partner-stacked strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.foundra-landing .wad-partner-stacked small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #c5c8d6;
+}
+
+/* 5. Pick a Build Tier (Luminous Soft Pastel Interactive Workspace Card) */
+.foundra-landing .wad-tier-band .wad-container {
+  padding-top: 28px;
+  padding-bottom: 100px;
+}
+
+.foundra-landing .wad-tier-shell {
+  border-radius: 34px;
+  padding: 54px 56px;
+  background: linear-gradient(135deg, #eeebff 0%, #fafafe 48%, #f8ece6 100%);
+  color: #0d0d14;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 56px;
+  align-items: center;
+  box-shadow: 0 36px 80px -30px rgba(0, 0, 0, 0.52);
+}
+
+.foundra-landing .wad-tier-summary-wrap {
+  position: relative;
+  max-width: 390px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.foundra-landing .wad-tier-backplate {
+  position: absolute;
+  inset: 14px -18px -10px 18px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(18, 19, 26, 0.05);
+  z-index: 0;
+}
+
+.foundra-landing .wad-tier-summary {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 34px 32px;
+  border: 1px solid rgba(18, 19, 26, 0.06);
+  box-shadow:
+    0 24px 54px -22px rgba(18, 19, 26, 0.16),
+    0 6px 16px -8px rgba(18, 19, 26, 0.06);
+  animation: wad-tab-fade 0.28s var(--fl-ease);
+}
+
+.foundra-landing .wad-tier-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #3f4456;
+  margin-bottom: 18px;
+}
+
+.foundra-landing .wad-tier-price-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.foundra-landing .wad-tier-price {
+  font-size: clamp(2.5rem, 4.2vw, 3.35rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #0d0d14;
+  font-variant-numeric: tabular-nums;
+}
+
+.foundra-landing .wad-tier-price-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  color: #6b7084;
+}
+
+.foundra-landing .wad-tier-scope-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4f466e;
+}
+
+.foundra-landing .wad-tier-tagline {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0d0d14;
+  margin-bottom: 4px;
+}
+
+.foundra-landing .wad-tier-subtitle {
+  font-size: 14px;
+  color: #5b6074;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(18, 19, 26, 0.08);
+}
+
+.foundra-landing .wad-tier-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.foundra-landing .wad-tier-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #2b2e3d;
+}
+
+.foundra-landing .wad-tier-features svg {
+  color: #0d0d14;
+  flex-shrink: 0;
+}
+
+.foundra-landing .wad-tier-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 440px;
+  width: 100%;
+}
+
+.foundra-landing .wad-tier-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3f4456;
+  margin-bottom: 14px;
+}
+
+.foundra-landing .wad-tier-mono {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0d0d14;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  letter-spacing: -0.02em;
+}
+
+.foundra-landing .wad-tier-controls h2 {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #0d0d14;
+  margin: 0 0 24px;
+}
+
+.foundra-landing .wad-tier-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(18, 19, 26, 0.06);
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.foundra-landing .wad-tier-tab {
+  border: 0;
+  background: transparent;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font: 600 14px/1.1 "DM Sans", sans-serif;
+  color: #52576b;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.foundra-landing .wad-tier-tab:hover {
+  color: #0d0d14;
+}
+
+.foundra-landing .wad-tier-tab.is-active {
+  background: #ffffff;
+  color: #0d0d14;
+  box-shadow: 0 4px 12px rgba(18, 19, 26, 0.08);
+}
+
+.foundra-landing .wad-tier-table {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(18, 19, 26, 0.14);
+  background: rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.foundra-landing .wad-tier-table > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+}
+
+.foundra-landing .wad-tier-table > div + div {
+  border-top: 1px solid rgba(18, 19, 26, 0.1);
+}
+
+.foundra-landing .wad-tier-table dt {
+  font-size: 14px;
+  color: #52576b;
+}
+
+.foundra-landing .wad-tier-table dd {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0d0d14;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.foundra-landing .wad-tier-cta {
+  width: 100%;
+  text-align: center;
+  padding: 15px 24px;
+  font-size: 15px;
+}
+
+/* 6. Other IT Services (Exact Foundpier Pastel Hover-List Wipe) */
+.foundra-landing .wad-other-band {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.foundra-landing .wad-other-band .wad-container {
+  padding-top: 96px;
+  padding-bottom: 24px;
+}
+
+.foundra-landing .wad-other-band h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  margin: 0 0 32px;
+}
+
+.foundra-landing .wad-hover-list {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.foundra-landing .wad-hover-list button {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: clamp(1.25rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  cursor: pointer;
+  background-size: 0 100%;
+  background-repeat: no-repeat;
+  transition: color 0.3s ease, padding 0.35s var(--fl-ease), background-size 0.35s var(--fl-ease);
+}
+
+.foundra-landing .wad-hover-list button:hover,
+.foundra-landing .wad-hover-list button:focus-visible {
+  color: #12131a;
+  background-size: 100% 100%;
+  padding-left: 30px;
+}
+
+.foundra-landing .wad-hover-list small {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  opacity: 0.72;
+  text-align: right;
+  max-width: 44ch;
+}
+
+@media (max-width: 980px) {
+  .foundra-landing .wad-hero-inner,
+  .foundra-landing .wad-formation-split,
+  .foundra-landing .wad-services-head,
+  .foundra-landing .wad-service-grid,
+  .foundra-landing .wad-partners-card,
+  .foundra-landing .wad-tier-shell,
+  .foundra-landing .wad-ux-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .foundra-landing .wad-partners-card {
+    padding: 44px 32px;
+  }
+  .foundra-landing .wad-partners-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+  .foundra-landing .wad-tier-shell {
+    padding: 40px 28px;
+  }
+  .foundra-landing .wad-tier-controls {
+    max-width: none;
+  }
+  .foundra-landing .wad-tier-backplate {
+    display: none;
+  }
+  .foundra-landing .wad-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .foundra-landing .wad-hover-list button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .foundra-landing .wad-hover-list small {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .foundra-landing header.wad-hero {
+    padding: 124px 5vw 64px;
+    border-radius: 0 0 28px 28px;
+  }
+  .foundra-landing .wad-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .foundra-landing .wad-timeline {
+    grid-template-columns: 1fr;
+  }
+  .foundra-landing .wad-tabs {
+    grid-template-columns: 1fr;
+  }
+  .foundra-landing .wad-partners-card {
+    padding: 36px 24px;
+    border-radius: 24px;
+  }
+  .foundra-landing .wad-tier-shell {
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+  .foundra-landing .wad-tier-summary {
+    padding: 26px 22px;
+  }
+  .foundra-landing .wad-card-cap,
+  .foundra-landing .wad-card-body {
+    padding: 24px 22px;
+  }
+  .foundra-landing .wad-band .wad-container {
+    padding-block: 72px;
+  }
+  .foundra-landing .wad-preview-scene {
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .foundra-landing .deck-scroll-track {
     height: auto !important;
