@@ -8,7 +8,8 @@ export type LandingViewId =
   | 'operating-agreement'
   | 'annual-compliance'
   | 'bank-account'
-  | 'web-app-development';
+  | 'web-app-development'
+  | 'ui-ux-design';
 
 export type PastelTheme = 'peach' | 'mint' | 'sun' | 'sky' | 'lilac';
 
@@ -339,7 +340,7 @@ export const HOME_FAQS: HomeFaqItem[] = [
 
 export type BusinessServiceViewId = Exclude<
   LandingViewId,
-  'index' | 'services' | 'web-app-development'
+  'index' | 'services' | 'web-app-development' | 'ui-ux-design'
 >;
 
 export const SERVICE_PAGES: Record<BusinessServiceViewId, ServiceDetailPageData> = {
@@ -819,10 +820,9 @@ export const MEGA_MENU_IT: Array<MegaMenuLinkItem & { description: string }> = [
   },
   {
     label: 'UI/UX & Product Design',
-    price: 'Custom',
-    href: '#p-services',
-    view: 'services',
-    anchor: 'it-services',
+    price: 'From $950',
+    href: '#p-ui-ux-design',
+    view: 'ui-ux-design',
     description: 'Design systems, user flows, prototypes, and high-converting marketing sites.',
   },
   {
