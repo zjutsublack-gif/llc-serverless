@@ -7,7 +7,8 @@ export type LandingViewId =
   | 'itin'
   | 'operating-agreement'
   | 'annual-compliance'
-  | 'bank-account';
+  | 'bank-account'
+  | 'web-app-development';
 
 export type PastelTheme = 'peach' | 'mint' | 'sun' | 'sky' | 'lilac';
 
@@ -336,10 +337,12 @@ export const HOME_FAQS: HomeFaqItem[] = [
   },
 ];
 
-export const SERVICE_PAGES: Record<
-  Exclude<LandingViewId, 'index' | 'services'>,
-  ServiceDetailPageData
-> = {
+export type BusinessServiceViewId = Exclude<
+  LandingViewId,
+  'index' | 'services' | 'web-app-development'
+>;
+
+export const SERVICE_PAGES: Record<BusinessServiceViewId, ServiceDetailPageData> = {
   'registered-agent': {
     id: 'registered-agent',
     theme: 'lilac',
@@ -809,10 +812,9 @@ export const MEGA_MENU_BUSINESS: MegaMenuLinkItem[] = [
 export const MEGA_MENU_IT: Array<MegaMenuLinkItem & { description: string }> = [
   {
     label: 'Web & App Development',
-    price: 'Custom',
-    href: '#p-services',
-    view: 'services',
-    anchor: 'it-services',
+    price: 'From $1,200',
+    href: '#p-web-app-development',
+    view: 'web-app-development',
     description: 'Production web apps, customer portals, and mobile products built to scale.',
   },
   {
