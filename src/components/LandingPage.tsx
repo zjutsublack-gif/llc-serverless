@@ -19,8 +19,10 @@ import {
   TimelineStep,
 } from '../data/landingContent';
 import { ServiceCardDeck } from './ServiceCardDeck';
+import { UsStateFormationMap } from './UsStateFormationMap';
 
 const WebAppDevPage = lazy(() => import('../pages/it/WebAppDevPage'));
+const UiUxDesignPage = lazy(() => import('../pages/it/UiUxDesignPage'));
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,6 +38,7 @@ function parseHash(): { view: LandingViewId; anchor: string } {
     if (
       candidate === 'services' ||
       candidate === 'web-app-development' ||
+      candidate === 'ui-ux-design' ||
       candidate in SERVICE_PAGES
     ) {
       return { view: candidate, anchor: '' };
@@ -164,6 +167,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
       title = 'Web & App Development — Foundpier';
       desc =
         'Conversion-focused marketing sites, full-stack SaaS web apps, and mobile products engineered to launch cleanly alongside your US entity. Starting at $1,200.';
+    } else if (activeView === 'ui-ux-design') {
+      title = 'UI/UX & Product Design — Foundpier';
+      desc =
+        'Design systems, user flows, interactive prototypes, and high-converting interfaces crafted for your US company. Starting at $950.';
     } else if (activeView !== 'index') {
       const page = SERVICE_PAGES[activeView];
       if (page) {
@@ -1304,6 +1311,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
             </div>
           </section>
 
+          <UsStateFormationMap onStartFormation={() => onOpenAuth('signup')} />
+
           <section id="services" className="stack">
             <h2>Everything you need to launch</h2>
             {STACKING_SERVICE_CARDS.map((card, i) => {
@@ -1562,7 +1571,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
             </p>
             <ul className="tools">
               {MEGA_MENU_IT.map((svc) => {
-                const hasPage = svc.view === 'web-app-development';
+                const hasPage =
+                  svc.view === 'web-app-development' || svc.view === 'ui-ux-design';
                 return (
                   <li key={svc.label}>
                     <div>
@@ -1613,10 +1623,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
         </Suspense>
       )}
 
+      {/* Bespoke IT Service Page: UI/UX & Product Design */}
+      {activeView === 'ui-ux-design' && (
+        <Suspense
+          fallback={
+            <div className="wad-loading">
+              <span>Loading UI/UX &amp; Product Design…</span>
+            </div>
+          }
+        >
+          <UiUxDesignPage
+            onRequestQuote={() => onOpenAuth('signup')}
+            onNavigate={(view, anchor) => navigateTo(view, anchor)}
+          />
+        </Suspense>
+      )}
+
       {/* Individual Business Service Detail Pages */}
       {activeView !== 'index' &&
         activeView !== 'services' &&
         activeView !== 'web-app-development' &&
+        activeView !== 'ui-ux-design' &&
         renderServiceDetail(SERVICE_PAGES[activeView])}
     </div>
   );
