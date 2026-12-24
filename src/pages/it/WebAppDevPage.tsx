@@ -1112,7 +1112,11 @@ export const WebAppDevPage: React.FC<WebAppDevPageProps> = ({
                   key={svc.label}
                   type="button"
                   className={theme}
-                  onClick={() => onNavigate('services', 'it-services')}
+                  onClick={() =>
+                    svc.view === 'ui-ux-design'
+                      ? onNavigate('ui-ux-design')
+                      : onNavigate('services', 'it-services')
+                  }
                 >
                   <span>{svc.label}</span>
                   <small>{svc.description}</small>
