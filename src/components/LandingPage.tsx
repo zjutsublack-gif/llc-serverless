@@ -1211,7 +1211,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
       {/* Main Landing Page */}
       {activeView === 'index' && (
         <div className="page">
-          <header className="hero" id="top">
+          <header className="hero" id="top" data-light-bar="true">
             <div className="orb a" />
             <div className="orb b" />
             <div className="orb c" />
