@@ -1,8 +1,14 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LandingPage } from './components/LandingPage';
 import { ToastContainer } from './components/ToastContainer';
+import { FoundpierPreloader } from './components/FoundpierPreloader';
 
 const loadAuthScreen = () => import('./components/AuthScreen');
 const AuthScreen = lazy(() =>
@@ -111,6 +117,7 @@ export default function App() {
     <ErrorBoundary>
       <AppProvider>
         <AppShell />
+        <FoundpierPreloader />
       </AppProvider>
     </ErrorBoundary>
   );
