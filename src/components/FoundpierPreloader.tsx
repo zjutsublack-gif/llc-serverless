@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-const STORAGE_KEY = 'fp_preloader_seen';
 const TOTAL_MS = 1850;
 const SETTLE_MS = 100;
 const EXIT_MS = 680;
@@ -127,28 +126,18 @@ const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-function shouldShowPreloader(): boolean {
-  if (typeof window === 'undefined') return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return false;
-  }
-  try {
-    return window.sessionStorage.getItem(STORAGE_KEY) !== '1';
-  } catch {
-    return true;
-  }
+export interface FoundpierPreloaderProps {
+  /** Signals when the underlying app/auth state is ready for the curtains to part. */
+  ready?: boolean;
+  /** When true (e.g. used as a React Suspense fallback), stays visible until unmounted by React. */
+  hold?: boolean;
 }
 
-function markPreloaderSeen(): void {
-  try {
-    window.sessionStorage.setItem(STORAGE_KEY, '1');
-  } catch {
-    // Ignore storage restrictions in private iframes
-  }
-}
-
-export const FoundpierPreloader: React.FC = () => {
-  const [mounted, setMounted] = useState<boolean>(() => shouldShowPreloader());
+export const FoundpierPreloader: React.FC<FoundpierPreloaderProps> = ({
+  ready = true,
+  hold = false,
+}) => {
+  const [mounted, setMounted] = useState(true);
   const [exiting, setExiting] = useState(false);
 
   const barRef = useRef<HTMLElement | null>(null);
@@ -161,9 +150,15 @@ export const FoundpierPreloader: React.FC = () => {
   const settleTimerRef = useRef<number | null>(null);
   const exitTimerRef = useRef<number | null>(null);
   const exitingRef = useRef(false);
+  const readyRef = useRef(ready);
+  const timelineDoneRef = useRef(false);
+
+  useEffect(() => {
+    readyRef.current = ready;
+  }, [ready]);
 
   const triggerExit = useCallback(() => {
-    if (exitingRef.current) return;
+    if (hold || exitingRef.current || !readyRef.current) return;
     exitingRef.current = true;
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
@@ -173,19 +168,57 @@ export const FoundpierPreloader: React.FC = () => {
       window.clearTimeout(settleTimerRef.current);
       settleTimerRef.current = null;
     }
+    if (barRef.current) {
+      barRef.current.style.width = '100%';
+    }
+    if (statusRef.current) {
+      statusRef.current.textContent = 'Ready';
+    }
     setExiting(true);
     exitTimerRef.current = window.setTimeout(() => {
       setMounted(false);
     }, EXIT_MS);
-  }, []);
+  }, [hold]);
+
+  // If the animation already finished while waiting for auth/app readiness, exit the moment it becomes ready.
+  useEffect(() => {
+    if (!hold && ready && timelineDoneRef.current && !exitingRef.current) {
+      settleTimerRef.current = window.setTimeout(() => {
+        triggerExit();
+      }, SETTLE_MS);
+    }
+  }, [hold, ready, triggerExit]);
 
   useEffect(() => {
-    if (!mounted) {
-      markPreloaderSeen();
-      return;
-    }
+    if (!mounted) return;
 
-    markPreloaderSeen();
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      if (taglineRef.current) taglineRef.current.style.opacity = '0';
+      if (brandRef.current) {
+        brandRef.current.style.opacity = '1';
+        brandRef.current.style.transform = 'scale(1) translate3d(0, 0, 0)';
+      }
+      if (barRef.current) {
+        barRef.current.style.width = readyRef.current ? '100%' : '82%';
+      }
+      if (statusRef.current) {
+        statusRef.current.textContent = readyRef.current ? 'Ready' : 'Preparing';
+      }
+      timelineDoneRef.current = true;
+      if (!hold && readyRef.current) {
+        settleTimerRef.current = window.setTimeout(() => {
+          triggerExit();
+        }, 180);
+      }
+      return () => {
+        if (settleTimerRef.current !== null) window.clearTimeout(settleTimerRef.current);
+        if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
+      };
+    }
 
     const start = performance.now();
     const vw = window.innerWidth;
@@ -196,10 +229,13 @@ export const FoundpierPreloader: React.FC = () => {
     let lastStatus = '';
 
     const tick = (now: number) => {
-      const t = clamp((now - start) / TOTAL_MS);
+      const rawT = clamp((now - start) / TOTAL_MS);
+      const t = rawT;
 
       if (barRef.current) {
-        barRef.current.style.width = `${(easeInOutCubic(t) * 100).toFixed(1)}%`;
+        const barProgress =
+          !hold && readyRef.current ? easeInOutCubic(t) : Math.min(0.92, easeInOutCubic(t));
+        barRef.current.style.width = `${(barProgress * 100).toFixed(1)}%`;
       }
 
       // 1. Tagline word-by-word masked reveal
@@ -253,7 +289,13 @@ export const FoundpierPreloader: React.FC = () => {
       }
 
       const nextStatus =
-        t < 0.35 ? 'Setting the stage' : t < 0.68 ? 'Curating services' : 'Ready';
+        t < 0.35
+          ? 'Setting the stage'
+          : t < 0.68
+            ? 'Curating services'
+            : hold || !readyRef.current
+              ? 'Preparing workspace'
+              : 'Ready';
       if (nextStatus !== lastStatus && statusRef.current) {
         lastStatus = nextStatus;
         statusRef.current.textContent = nextStatus;
@@ -263,9 +305,12 @@ export const FoundpierPreloader: React.FC = () => {
         rafRef.current = requestAnimationFrame(tick);
       } else {
         rafRef.current = null;
-        settleTimerRef.current = window.setTimeout(() => {
-          triggerExit();
-        }, SETTLE_MS);
+        timelineDoneRef.current = true;
+        if (!hold && readyRef.current) {
+          settleTimerRef.current = window.setTimeout(() => {
+            triggerExit();
+          }, SETTLE_MS);
+        }
       }
     };
 
@@ -282,7 +327,7 @@ export const FoundpierPreloader: React.FC = () => {
       if (settleTimerRef.current !== null) window.clearTimeout(settleTimerRef.current);
       if (exitTimerRef.current !== null) window.clearTimeout(exitTimerRef.current);
     };
-  }, [mounted, triggerExit]);
+  }, [hold, mounted, triggerExit]);
 
   if (!mounted) return null;
 
@@ -294,9 +339,13 @@ export const FoundpierPreloader: React.FC = () => {
       role="status"
       aria-live="polite"
       aria-label="Loading Foundpier"
-      onClick={triggerExit}
+      onClick={!hold && ready ? triggerExit : undefined}
       className={`fixed inset-0 z-[9999] grid place-items-center overflow-hidden font-['DM_Sans',-apple-system,BlinkMacSystemFont,'Segoe_UI',sans-serif] text-[#0b1120] ${
-        exiting ? 'pointer-events-none' : 'pointer-events-auto cursor-pointer'
+        exiting
+          ? 'pointer-events-none'
+          : !hold && ready
+            ? 'pointer-events-auto cursor-pointer'
+            : 'pointer-events-auto'
       }`}
     >
       {/* Split Dual Curtain Backdrop */}
