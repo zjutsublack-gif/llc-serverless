@@ -24,15 +24,6 @@ const preloadAuthScreen = () => {
   void loadAuthScreen();
 };
 
-const ShellLoader: React.FC = () => (
-  <div className="min-h-screen bg-[#F4F5F9] flex items-center justify-center">
-    <div className="flex flex-col items-center gap-3">
-      <div className="w-8 h-8 rounded-full border-2 border-[#4F46E5] border-t-transparent animate-spin" />
-      <p className="text-xs font-medium text-neutral-500">Loading workspace...</p>
-    </div>
-  </div>
-);
-
 const AppShell: React.FC = () => {
   const {
     authReady,
@@ -57,15 +48,15 @@ const AppShell: React.FC = () => {
     }
   }, [activePage, isAdmin, isAuthenticated, setActivePage]);
 
-  if (!authReady) {
-    return <ShellLoader />;
-  }
+  let content: React.ReactNode;
 
-  if (!isAuthenticated) {
+  if (!authReady) {
+    content = <div className="min-h-screen bg-[#f4f5f9]" aria-hidden="true" />;
+  } else if (!isAuthenticated) {
     if (authView !== 'landing' || deactivatedMessage) {
-      return (
+      content = (
         <>
-          <Suspense fallback={<ShellLoader />}>
+          <Suspense fallback={<FoundpierPreloader hold />}>
             <AuthScreen
               initialTab={deactivatedMessage ? 'login' : authView === 'signup' ? 'signup' : 'login'}
               onBack={() => setAuthView('landing')}
@@ -74,40 +65,46 @@ const AppShell: React.FC = () => {
           <ToastContainer toasts={toasts} onDismiss={dismissToast} />
         </>
       );
+    } else {
+      content = (
+        <>
+          <LandingPage
+            onPreloadAuth={preloadAuthScreen}
+            onOpenAuth={(mode) => {
+              window.scrollTo(0, 0);
+              setAuthView(mode);
+            }}
+          />
+          <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+        </>
+      );
     }
-    return (
+  } else if (isAdmin) {
+    // Dedicated Admin Portal Shell (loaded only for admins)
+    content = (
       <>
-        <LandingPage
-          onPreloadAuth={preloadAuthScreen}
-          onOpenAuth={(mode) => {
-            window.scrollTo(0, 0);
-            setAuthView(mode);
-          }}
-        />
+        <Suspense fallback={<FoundpierPreloader hold />}>
+          <AdminPortal />
+        </Suspense>
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       </>
     );
-  }
-
-  // Dedicated Admin Portal Shell (loaded only for admins)
-  if (isAdmin) {
-    return (
+  } else {
+    // Dedicated User Portal Shell (loaded only for authenticated users)
+    content = (
       <>
-        <Suspense fallback={<ShellLoader />}>
-          <AdminPortal />
+        <Suspense fallback={<FoundpierPreloader hold />}>
+          <UserPortal />
         </Suspense>
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />
       </>
     );
   }
 
-  // Dedicated User Portal Shell (loaded only for authenticated users)
   return (
     <>
-      <Suspense fallback={<ShellLoader />}>
-        <UserPortal />
-      </Suspense>
-      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+      {content}
+      <FoundpierPreloader ready={authReady} />
     </>
   );
 };
@@ -117,7 +114,6 @@ export default function App() {
     <ErrorBoundary>
       <AppProvider>
         <AppShell />
-        <FoundpierPreloader />
       </AppProvider>
     </ErrorBoundary>
   );
