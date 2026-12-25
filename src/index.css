@@ -1459,21 +1459,84 @@
   font-size: 1.3rem;
 }
 
-.foundra-landing .clock {
-  font-size: 12px;
-  color: var(--fl-mute);
-  line-height: 1.3;
-  margin-right: 18px;
-}
-
-.foundra-landing .bar.on-light .clock {
-  color: #555b6e;
-}
-
-.foundra-landing .clock b {
-  display: block;
+.foundra-landing .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-right: 6px;
+  border: 0;
+  background: transparent;
   color: inherit;
-  font-size: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.foundra-landing .theme-toggle:focus-visible {
+  outline: 3px solid #8fb8ff;
+  outline-offset: 2px;
+}
+
+.foundra-landing .theme-toggle-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 56px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: background 0.28s ease, border-color 0.28s ease;
+}
+
+.foundra-landing .bar.on-light .theme-toggle-track {
+  background: rgba(18, 19, 26, 0.08);
+  border-color: rgba(18, 19, 26, 0.14);
+}
+
+.foundra-landing .theme-icon {
+  position: relative;
+  z-index: 2;
+  width: 13px;
+  height: 13px;
+  opacity: 0.6;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.foundra-landing .theme-toggle .theme-icon.moon,
+.foundra-landing .theme-toggle.is-light .theme-icon.sun {
+  opacity: 1;
+}
+
+.foundra-landing .theme-toggle:not(.is-light) .theme-icon.moon {
+  color: #ffffff;
+}
+
+.foundra-landing .theme-toggle.is-light .theme-icon.sun {
+  color: #0b1120;
+}
+
+.foundra-landing .theme-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #0b1120;
+  box-shadow: 0 2px 8px rgba(11, 17, 32, 0.28);
+  transform: translateX(26px);
+  transition: transform 0.32s var(--fl-ease), background 0.28s ease, box-shadow 0.28s ease;
+}
+
+.foundra-landing .theme-toggle.is-light .theme-toggle-thumb {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(11, 17, 32, 0.16);
+  transform: translateX(0);
 }
 
 .foundra-landing .services-trigger {
@@ -2118,11 +2181,13 @@
     width: 100%;
     padding-left: 58px;
   }
-  .foundra-landing .clock,
   .foundra-landing .services-trigger,
   .foundra-landing .bar .btn,
   .foundra-landing .signin-link {
     display: none;
+  }
+  .foundra-landing .theme-toggle {
+    margin-right: 2px;
   }
   .foundra-landing .row {
     grid-template-columns: 1fr;
@@ -3852,6 +3917,301 @@
   .foundra-landing .wad-preview-scene {
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   Light Mode Theme (.foundra-landing.theme-light)
+   ========================================================================== */
+.foundra-landing.theme-light {
+  --fl-bg: #f6f7fc;
+  --fl-ink: #0b1120;
+  --fl-mute: #52596d;
+  background: var(--fl-bg);
+  color: var(--fl-ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.foundra-landing.theme-light .bar {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(11, 17, 32, 0.1);
+  box-shadow: 0 10px 30px -18px rgba(11, 17, 32, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  color: #0b1120;
+}
+
+.foundra-landing.theme-light .bar .btn {
+  background: #0b1120;
+  color: #ffffff;
+}
+
+.foundra-landing.theme-light .bar .burger {
+  background: rgba(11, 17, 32, 0.06);
+  border-color: rgba(11, 17, 32, 0.14);
+}
+
+.foundra-landing.theme-light .shade {
+  background: rgba(11, 17, 32, 0.28);
+}
+
+.foundra-landing.theme-light .btn {
+  background: #0b1120;
+  color: #ffffff;
+}
+
+.foundra-landing.theme-light .btn:hover {
+  box-shadow: 0 14px 30px rgba(11, 17, 32, 0.18);
+}
+
+.foundra-landing.theme-light .card {
+  box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+.foundra-landing.theme-light .flow {
+  background: #ffffff;
+  border: 1px solid #e4e7f2;
+  box-shadow: 0 24px 60px -36px rgba(15, 23, 42, 0.12);
+}
+
+.foundra-landing.theme-light .marquee {
+  border-block-color: rgba(11, 17, 32, 0.12);
+  color: #0b1120;
+}
+
+.foundra-landing.theme-light .tools li,
+.foundra-landing.theme-light details {
+  border-top-color: rgba(11, 17, 32, 0.12);
+}
+
+.foundra-landing.theme-light .win,
+.foundra-landing.theme-light .plastic {
+  box-shadow: 0 26px 56px rgba(15, 23, 42, 0.16);
+}
+
+.foundra-landing.theme-light .faq-subtitle {
+  color: #52596d;
+}
+
+.foundra-landing.theme-light .faq-filters {
+  background: #eceff7;
+  border-color: rgba(11, 17, 32, 0.08);
+}
+
+.foundra-landing.theme-light .faq-filter-btn {
+  color: #475066;
+}
+
+.foundra-landing.theme-light .faq-filter-btn:hover {
+  color: #0b1120;
+}
+
+.foundra-landing.theme-light .faq-filter-btn.is-active {
+  background: #0b1120;
+  color: #ffffff;
+}
+
+.foundra-landing.theme-light .faq-filter-btn:focus-visible {
+  outline-color: #0b1120;
+}
+
+.foundra-landing.theme-light .faq-item {
+  background: #ffffff;
+  border-color: rgba(11, 17, 32, 0.1);
+}
+
+.foundra-landing.theme-light .faq-item::before {
+  background: radial-gradient(
+    520px circle at var(--faq-x, 50%) var(--faq-y, 0%),
+    rgba(11, 17, 32, 0.045) 0%,
+    rgba(11, 17, 32, 0.015) 38%,
+    rgba(11, 17, 32, 0) 72%
+  );
+}
+
+.foundra-landing.theme-light .faq-item:hover,
+.foundra-landing.theme-light .faq-item.is-open {
+  background: #ffffff;
+  border-color: rgba(11, 17, 32, 0.24);
+  box-shadow: 0 18px 42px -22px rgba(15, 23, 42, 0.14);
+}
+
+.foundra-landing.theme-light .faq-question {
+  color: #0b1120;
+}
+
+.foundra-landing.theme-light .faq-icon {
+  background: rgba(11, 17, 32, 0.06);
+  border-color: rgba(11, 17, 32, 0.1);
+  color: #0b1120;
+}
+
+.foundra-landing.theme-light .faq-item:hover .faq-icon {
+  background: rgba(11, 17, 32, 0.11);
+  border-color: rgba(11, 17, 32, 0.2);
+}
+
+.foundra-landing.theme-light .faq-item.is-open .faq-icon {
+  background: #0b1120;
+  border-color: #0b1120;
+  color: #ffffff;
+}
+
+.foundra-landing.theme-light .faq-panel-inner p {
+  color: #475066;
+}
+
+.foundra-landing.theme-light .faq-trigger:focus-visible {
+  outline-color: #0b1120;
+}
+
+.foundra-landing.theme-light .giant {
+  background: linear-gradient(#0b1120, rgba(11, 17, 32, 0.06));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Business & All Services views */
+.foundra-landing.theme-light .row,
+.foundra-landing.theme-light .row ul li,
+.foundra-landing.theme-light .row ol li,
+.foundra-landing.theme-light .hover-list a {
+  border-color: rgba(11, 17, 32, 0.12);
+}
+
+/* Web & App Development page */
+.foundra-landing.theme-light .wad-page,
+.foundra-landing.theme-light .wad-band {
+  background: #f6f7fc;
+  color: #0b1120;
+}
+
+.foundra-landing.theme-light .wad-kicker {
+  color: #5b4b8a;
+}
+
+.foundra-landing.theme-light .wad-band h2,
+.foundra-landing.theme-light .wad-timeline-num,
+.foundra-landing.theme-light .wad-timeline-col h3,
+.foundra-landing.theme-light .wad-card-body h3,
+.foundra-landing.theme-light .wad-ux-copy h2,
+.foundra-landing.theme-light .wad-hover-list button {
+  color: #0b1120;
+}
+
+.foundra-landing.theme-light .wad-formation-copy,
+.foundra-landing.theme-light .wad-timeline-period,
+.foundra-landing.theme-light .wad-timeline-col p,
+.foundra-landing.theme-light .wad-services-head p,
+.foundra-landing.theme-light .wad-card-body > p,
+.foundra-landing.theme-light .wad-ux-copy > p:not(.wad-kicker),
+.foundra-landing.theme-light .wad-wf-caption {
+  color: #52596d;
+}
+
+.foundra-landing.theme-light .wad-formation-split,
+.foundra-landing.theme-light .wad-timeline-top,
+.foundra-landing.theme-light .wad-services-band,
+.foundra-landing.theme-light .wad-partners-band,
+.foundra-landing.theme-light .wad-other-band,
+.foundra-landing.theme-light .wad-hover-list,
+.foundra-landing.theme-light .wad-hover-list button {
+  border-color: rgba(11, 17, 32, 0.12);
+}
+
+.foundra-landing.theme-light .wad-spotlight {
+  background: #ffffff;
+  border-color: rgba(11, 17, 32, 0.1);
+}
+
+.foundra-landing.theme-light .wad-spotlight:hover {
+  border-color: rgba(11, 17, 32, 0.22);
+  box-shadow: 0 22px 44px -26px rgba(15, 23, 42, 0.16);
+}
+
+.foundra-landing.theme-light .wad-partners-card {
+  background: #ffffff;
+  border: 1px solid rgba(11, 17, 32, 0.08);
+  box-shadow: 0 22px 52px -30px rgba(15, 23, 42, 0.12);
+}
+
+.foundra-landing.theme-light .wad-partners-copy h2,
+.foundra-landing.theme-light .wad-partners-grid > * {
+  color: #0b1120;
+}
+
+.foundra-landing.theme-light .wad-partners-copy p {
+  color: #52596d;
+}
+
+.foundra-landing.theme-light .wad-card-highlights li {
+  background: rgba(11, 17, 32, 0.05);
+  border-color: rgba(11, 17, 32, 0.1);
+  color: #1f2536;
+}
+
+.foundra-landing.theme-light .wad-hover-list button:hover,
+.foundra-landing.theme-light .wad-hover-list button:focus-visible {
+  color: #0b1120;
+}
+
+/* UI/UX & Product Design page */
+.foundra-landing.theme-light .uux-page {
+  background-color: #f6f7fc !important;
+  color: #0b1120 !important;
+}
+
+.foundra-landing.theme-light .uux-page section {
+  border-color: rgba(11, 17, 32, 0.1) !important;
+}
+
+.foundra-landing.theme-light .uux-page .uux-steps,
+.foundra-landing.theme-light .uux-page .uux-step {
+  border-color: rgba(11, 17, 32, 0.12) !important;
+}
+
+.foundra-landing.theme-light .uux-page section [class*="text-white"]:not([class*="bg-[#0d0d14]"]),
+.foundra-landing.theme-light .uux-page [class*="text-[#f4f5fa]"],
+.foundra-landing.theme-light .uux-page [class*="text-[#e6e8f2]"] {
+  color: #0b1120 !important;
+}
+
+.foundra-landing.theme-light .uux-page section [class*="text-[#c5c8d6]"],
+.foundra-landing.theme-light .uux-page [class*="text-[#b7bac9]"],
+.foundra-landing.theme-light .uux-page [class*="text-[#a3a7b8]"] {
+  color: #52596d !important;
+}
+
+.foundra-landing.theme-light .uux-page section [class*="border-white/"],
+.foundra-landing.theme-light .uux-page [class*="border-white/"] {
+  border-color: rgba(11, 17, 32, 0.14) !important;
+}
+
+.foundra-landing.theme-light .uux-page [class*="bg-[#10121a]"] {
+  background-color: #ffffff !important;
+  box-shadow: 0 24px 52px -30px rgba(15, 23, 42, 0.14) !important;
+}
+
+.foundra-landing.theme-light .uux-page [class*="bg-white/[0.08]"],
+.foundra-landing.theme-light .uux-page [class*="bg-white/[0.07]"] {
+  background-color: #e9ecf5 !important;
+}
+
+.foundra-landing.theme-light .uux-page header [class*="bg-[#0d0e15]"] [class*="text-[#f4f5fa]"] {
+  color: #f4f5fa !important;
+}
+
+.foundra-landing.theme-light .uux-page header [class*="bg-[#0d0e15]"] [class*="text-[#a3a7b8]"] {
+  color: #a3a7b8 !important;
+}
+
+.foundra-landing.theme-light .uux-page header [class*="bg-[#0d0e15]"] [class*="text-[#b7bac9]"] {
+  color: #b7bac9 !important;
+}
+
+.foundra-landing.theme-light .uux-page header [class*="bg-[#0d0e15]"] [class*="border-white/"] {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.foundra-landing.theme-light .uux-page header [class*="bg-[#0d0e15]"] [class*="bg-white/[0.07]"] {
+  background-color: rgba(255, 255, 255, 0.07) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
