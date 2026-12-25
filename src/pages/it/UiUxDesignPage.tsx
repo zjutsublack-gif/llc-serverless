@@ -360,7 +360,7 @@ export const UiUxDesignPage: React.FC<UiUxDesignPageProps> = ({
   const tileHeight = density === 'airy' ? 'h-16' : 'h-11';
 
   return (
-    <div ref={pageRef} className="page bg-[#08090e] text-[#f4f5fa] overflow-x-clip">
+    <div ref={pageRef} className="uux-page page bg-[#08090e] text-[#f4f5fa] overflow-x-clip">
       {/* 1. Hero — Luminous Peach Pastel Rounded Card */}
       <header
         data-light-bar="true"
