@@ -1216,7 +1216,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
             <div className="orb b" />
             <div className="orb c" />
             <div className="hero-copy">
-              <h1>Your US company, built from anywhere.</h1>
+              <h1>Your US company, built from <em className="hero-serif">anywhere</em>.</h1>
               <p>Form, register and bank your US company from one place.</p>
               <button
                 type="button"
