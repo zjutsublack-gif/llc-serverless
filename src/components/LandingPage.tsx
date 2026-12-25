@@ -47,8 +47,15 @@ function parseHash(): { view: LandingViewId; anchor: string } {
   return { view: 'index', anchor: h };
 }
 
-function formatLocalTime(): string {
-  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const THEME_STORAGE_KEY = 'fp_theme';
+
+function readInitialTheme(): 'dark' | 'light' {
+  if (typeof window === 'undefined') return 'dark';
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadAuth }) => {
@@ -65,8 +72,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
   const [openSteps, setOpenSteps] = useState<Record<string, boolean>>({});
   const [faqFilter, setFaqFilter] = useState<'All' | FaqCategory>('All');
   const [openFaqId, setOpenFaqId] = useState<string | null>(null);
-  const [localTime, setLocalTime] = useState<string>(() => formatLocalTime());
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => readInitialTheme());
   const [onLightBar, setOnLightBar] = useState(false);
+  const isLight = theme === 'light';
 
   const filteredFaqs =
     faqFilter === 'All'
@@ -133,13 +141,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
     }
   }, [menuOpen, megaOpen]);
 
-  // Live local clock in top bar
+  // Persist theme preference
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setLocalTime(formatLocalTime());
-    }, 15000);
-    return () => window.clearInterval(id);
-  }, []);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [theme]);
 
   // Close menus on Escape
   useEffect(() => {
@@ -1024,9 +1033,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
   );
 
   return (
-    <div ref={rootRef} className={`foundra-landing${anyOverlayOpen ? ' menu-open' : ''}${megaOpen ? ' mega-open' : ''}`}>
+    <div
+      ref={rootRef}
+      className={`foundra-landing${isLight ? ' theme-light' : ''}${anyOverlayOpen ? ' menu-open' : ''}${megaOpen ? ' mega-open' : ''}`}
+    >
       {/* Floating glass top bar */}
-      <div className={`bar${onLightBar ? ' on-light' : ''}`}>
+      <div className={`bar${onLightBar || isLight ? ' on-light' : ''}`}>
         <a
           className="logo"
           href="#top"
@@ -1037,9 +1049,36 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onOpenAuth, onPreloadA
         >
           ✱ Foundpier
         </a>
-        <span className="clock">
-          <b>{localTime}</b>Your local time
-        </span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={isLight}
+          aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+          title={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+          className={`theme-toggle${isLight ? ' is-light' : ''}`}
+          onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+        >
+          <span className="theme-toggle-track" aria-hidden="true">
+            <svg className="theme-icon sun" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="3" stroke="currentColor" strokeWidth="1.4" />
+              <path
+                d="M8 1.75v1.5M8 12.75v1.5M1.75 8h1.5M12.75 8h1.5M3.58 3.58l1.06 1.06M11.36 11.36l1.06 1.06M12.42 3.58l-1.06 1.06M4.64 11.36l-1.06 1.06"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+            </svg>
+            <svg className="theme-icon moon" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M13.2 9.6A5.5 5.5 0 0 1 6.4 2.8a5.5 5.5 0 1 0 6.8 6.8Z"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span className="theme-toggle-thumb" />
+          </span>
+        </button>
         <button
           type="button"
           className={`services-trigger${megaOpen ? ' is-open' : ''}`}
