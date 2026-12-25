@@ -444,6 +444,14 @@
   margin: 22px 0 28px;
 }
 
+.foundra-landing .hero-serif {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 1.08em;
+}
+
 .foundra-landing .hero .btn {
   background: #0b1120;
   color: #fff;
